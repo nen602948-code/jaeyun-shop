@@ -8,6 +8,7 @@
   <meta name="description" content="재윤샵 - 리부트, 경험치, 미네랄 전문 게임 서비스">
   <title>재윤샵 | JAEYUN SHOP</title>
   <link rel="stylesheet" href="style.css">
+  
   <style>
 /* 재윤샵 규칙 확인 팝업 강제 스타일 */
 #jyRuleCheck[hidden] {
@@ -124,6 +125,117 @@
 .header-actions,
 .icon-btn {
   overflow: visible !important;
+}
+
+/* ==========================================
+   MAGIC ACADEMY - ALL PRODUCT TEXT REDESIGN
+   모든 가격표 상품 글자 색상 통일
+========================================== */
+
+/* 상품 카드 내부 배경 */
+#pricePage .product-card .product-info {
+  background:
+    radial-gradient(circle at 100% 0%, #a879ff18, transparent 55%),
+    linear-gradient(160deg, #302044, #1b122c) !important;
+}
+
+/* 상품 카테고리 */
+#pricePage .product-card .product-category {
+  display: inline-block;
+  color: #e6c8ff !important;
+  background: linear-gradient(135deg, #493064, #342148) !important;
+  border: 1px solid #a982ce !important;
+  border-radius: 7px !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+  box-shadow: 0 0 10px #a879ff18;
+}
+
+/* 상품 이름 - 밝은 아이보리 */
+#pricePage .product-card .product-info h3,
+#pricePage .product-card .product-info h3 *,
+#pricePage .product-card .product-name {
+  color: #fff0dc !important;
+  font-size: 14px !important;
+  font-weight: 950 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -.4px !important;
+  text-shadow: 0 1px 10px #d8b5ff22 !important;
+}
+
+/* 상품 설명 - 은은한 연보라 */
+#pricePage .product-card .product-description,
+#pricePage .product-card .product-description * {
+  color: #c5b1df !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+}
+
+/* 상품 가격 - 금빛 강조 */
+#pricePage .product-card .product-price {
+  margin-top: 8px !important;
+  margin-bottom: 13px !important;
+
+  color: #f5d58e !important;
+  font-size: 19px !important;
+  font-weight: 950 !important;
+  letter-spacing: -.5px !important;
+
+  text-shadow:
+    0 0 8px #f5d58e44,
+    0 0 18px #f5d58e22 !important;
+}
+
+/* 가격 단위 - 밝은 금빛 */
+#pricePage .product-card .product-price small {
+  color: #e9d2a7 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* 상품 정보 영역의 모든 기본 검정 글자 방지 */
+#pricePage .product-card .product-info,
+#pricePage .product-card .product-info p,
+#pricePage .product-card .product-info span,
+#pricePage .product-card .product-info strong {
+  color: #e8d9f5 !important;
+}
+
+/* 위에서 지정한 상품명과 가격 색상은 다시 강조 */
+#pricePage .product-card .product-info h3 {
+  color: #fff0dc !important;
+}
+
+#pricePage .product-card .product-price,
+#pricePage .product-card .product-price strong {
+  color: #f5d58e !important;
+}
+
+#pricePage .product-card .product-price small {
+  color: #e9d2a7 !important;
+}
+
+/* 상품 카드 구분감 */
+#pricePage .product-card {
+  border: 1px solid #8e69b7 !important;
+  background: #21152f !important;
+  box-shadow: 0 7px 22px #08051035 !important;
+}
+
+#pricePage .product-card:hover {
+  border-color: #d0a8fa !important;
+  box-shadow:
+    0 0 18px #a879ff35,
+    0 9px 25px #08051045 !important;
+}
+
+/* 장바구니 담기 버튼 글자 */
+#pricePage .product-card .add-cart-btn {
+  color: #fff0dc !important;
+  font-weight: 900 !important;
+  letter-spacing: .1px;
 }
 
 </style>
@@ -575,7 +687,7 @@
 </nav>
 
 <audio id="mainBgm" loop preload="auto">
-  <source src="[마법고] 루나디아 로비 BGM.mp3" type="audio/mpeg">
+  <source src="Purple Moon (Inst.).mp3" type="audio/mpeg">
 </audio>
 
 <audio id="priceBgm" loop preload="auto">
@@ -584,7 +696,7 @@
 
 </nav>
 <audio id="mainBgm" loop preload="auto">
-  <source src="[마법고] 루나디아 로비 BGM.mp3" type="audio/mpeg">
+  <source src="Purple Moon (Inst.).mp3" type="audio/mpeg">
 </audio>
 
 <audio id="priceBgm" loop preload="auto">
@@ -656,7 +768,7 @@
     <div class="cs-data">
       <span class="cs-label">구매 가능 재고</span>
       <div class="cs-number">
-        <strong id="cs-stock-number">13,300,000</strong>
+        <strong id="cs-stock-number">3,250,000</strong>
         <span>미네랄</span>
       </div>
       <div class="cs-track">
@@ -796,8 +908,8 @@ const reviews = (window.purchaseReviews || []).filter(item =>
   if (!widget || widget.dataset.ready) return;
   widget.dataset.ready = "true";
 
-  const stock = 13300000;
-  const maxStock = 13300000;
+  const stock = 3250000;
+  const maxStock = 3250000;
   const $ = selector => widget.querySelector(selector);
 
   const safeStock = Math.max(0, stock);
@@ -859,7 +971,6 @@ const reviews = (window.purchaseReviews || []).filter(item =>
 </script>
 
 <script src="script.js"></script>
-
 
 <style>
 
@@ -3480,16 +3591,6 @@ textarea::placeholder {
 })();
 </script>
 <style>
-/* 상품 가격표 글씨 검정색 강제 적용 */
-#productList .product-card .product-info h3,
-#productList .product-card .product-info .product-category,
-#productList .product-card .product-info .product-description,
-#productList .product-card .product-info .product-price,
-#productList .product-card .product-info .product-price small {
-  color: #000000 !important;
-  opacity: 1 !important;
-  -webkit-text-fill-color: #000000 !important;
-}
 </style>
 
 <style>
@@ -3550,7 +3651,9 @@ body.shop-closed #pricePage #productList .add-cart-btn {
 
 <script>
 (() => {
-  const SHOP_CLOSED = true;
+  
+const SHOP_CLOSED = false;
+
   if (!SHOP_CLOSED) return;
 
   document.body.classList.add("shop-closed");
@@ -3622,6 +3725,373 @@ body.shop-closed #pricePage #productList .add-cart-btn {
   });
 })();
 </script>
+
+<style>
+/* ==========================================
+   JAEYUN SHOP MAGIC ACADEMY FINAL FIX
+   재고 위젯 + 상품 버튼 정렬
+========================================== */
+
+/* 클랜 미네랄 재고 위젯 */
+#clan-stock-widget {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100% !important;
+  margin: 22px 0 !important;
+  padding: 19px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+
+  color: #f4eaff !important;
+  background:
+    radial-gradient(circle at 95% 0%, #a879ff35, transparent 40%),
+    linear-gradient(145deg, #30204b, #17102d 75%) !important;
+
+  border: 1px solid #a77bdf !important;
+  border-radius: 18px !important;
+
+  box-shadow:
+    0 0 15px #a879ff30,
+    inset 0 0 25px #a879ff12 !important;
+}
+
+#clan-stock-widget[hidden] {
+  display: none !important;
+}
+
+#clan-stock-widget * {
+  box-sizing: border-box !important;
+}
+
+/* 상단 제목 */
+#clan-stock-widget .cs-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  margin-bottom: 18px !important;
+}
+
+#clan-stock-widget .cs-eyebrow {
+  display: block !important;
+  color: #d0aaff !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px !important;
+  margin-bottom: 7px !important;
+}
+
+#clan-stock-widget .cs-title {
+  color: #f4eaff !important;
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  margin: 0 !important;
+  text-shadow: 0 0 12px #bd8aff66 !important;
+}
+
+#clan-stock-widget .cs-subtitle {
+  color: #c1afd9 !important;
+  font-size: 11px !important;
+  margin-top: 7px !important;
+}
+
+#clan-stock-widget .cs-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 10px !important;
+  color: #ead8ff !important;
+  background: #8b61bd35 !important;
+  border: 1px solid #a77bdf !important;
+  border-radius: 30px !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+}
+
+#clan-stock-widget .cs-badge i {
+  background: #a9ffc7 !important;
+  box-shadow: 0 0 8px #75ffad !important;
+}
+
+/* 재고 메인 박스 */
+#clan-stock-widget .cs-panel {
+  display: flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  padding: 15px !important;
+
+  background: linear-gradient(135deg, #56377955, #211536) !important;
+  border: 1px solid #76569f !important;
+  border-radius: 14px !important;
+}
+
+#clan-stock-widget .cs-gem {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 45px !important;
+  width: 45px !important;
+  height: 45px !important;
+  font-size: 25px !important;
+  background: #a879ff20 !important;
+  border: 1px solid #a77bdf !important;
+  border-radius: 13px !important;
+  box-shadow: 0 0 15px #a879ff35 !important;
+}
+
+#clan-stock-widget .cs-data {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+#clan-stock-widget .cs-label {
+  color: #c5b2df !important;
+  font-size: 10px !important;
+}
+
+#clan-stock-widget .cs-number {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+  margin: 4px 0 10px !important;
+}
+
+#clan-stock-widget .cs-number strong {
+  color: #f1d4ff !important;
+  font-size: 25px !important;
+  font-weight: 950 !important;
+  text-shadow: 0 0 10px #b77aff88 !important;
+}
+
+#clan-stock-widget .cs-number span {
+  color: #d1bde9 !important;
+  font-size: 11px !important;
+}
+
+#clan-stock-widget .cs-track {
+  height: 8px !important;
+  overflow: hidden !important;
+  background: #100b20 !important;
+  border: 1px solid #654887 !important;
+  border-radius: 20px !important;
+}
+
+#clan-stock-widget .cs-fill {
+  height: 100% !important;
+  border-radius: 20px !important;
+  background: linear-gradient(90deg, #8757c9, #d8b5ff) !important;
+  box-shadow: 0 0 12px #c39aff !important;
+}
+
+#clan-stock-widget .cs-meta {
+  display: flex !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin-top: 8px !important;
+  color: #b9a7d3 !important;
+  font-size: 9px !important;
+}
+
+/* 하단 상태 박스 */
+#clan-stock-widget .cs-cards {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  margin-top: 12px !important;
+}
+
+#clan-stock-widget .cs-mini {
+  padding: 12px !important;
+  min-width: 0 !important;
+  background: #302044 !important;
+  border: 1px solid #76569f !important;
+  border-radius: 12px !important;
+}
+
+#clan-stock-widget .cs-mini span {
+  display: block !important;
+  color: #b9a6d5 !important;
+  font-size: 10px !important;
+  margin-bottom: 5px !important;
+}
+
+#clan-stock-widget .cs-mini strong {
+  color: #f1dfff !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+}
+
+#clan-stock-widget .cs-note {
+  margin: 13px 0 0 !important;
+  padding: 11px !important;
+  color: #c0aed9 !important;
+  background: #100b20 !important;
+  border-left: 2px solid #b78be7 !important;
+  border-radius: 5px !important;
+  font-size: 10px !important;
+  line-height: 1.7 !important;
+}
+
+/* ==========================================
+   상품 가격표 장바구니 버튼 하단 정렬
+========================================== */
+
+/* 가격표와 홈 상품 카드 */
+#pricePage #productList .product-card,
+#homePage #homeProducts .product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 이미지 영역 */
+#pricePage #productList .product-image,
+#homePage #homeProducts .product-image {
+  flex: 0 0 145px !important;
+  height: 145px !important;
+  min-height: 145px !important;
+}
+
+/* 상품 정보 영역 */
+#pricePage #productList .product-info,
+#homePage #homeProducts .product-info {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+
+/* 상품명 높이 통일 */
+#pricePage #productList .product-info h3,
+#homePage #homeProducts .product-info h3 {
+  min-height: 34px !important;
+}
+
+/* 설명 영역 */
+#pricePage #productList .product-description-row,
+#homePage #homeProducts .product-description-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  width: 100% !important;
+}
+
+/* 가격 */
+#pricePage #productList .product-price,
+#homePage #homeProducts .product-price {
+  margin-top: 9px !important;
+  margin-bottom: 10px !important;
+}
+
+/* 버튼 영역을 맨 아래로 */
+#pricePage #productList .product-buttons,
+#homePage #homeProducts .product-buttons {
+  display: grid !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+}
+
+/* 버튼 */
+#pricePage #productList .add-cart-btn,
+#homePage #homeProducts .add-cart-btn {
+  display: block !important;
+  width: 100% !important;
+  min-height: 39px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+  #clan-stock-widget {
+    padding: 14px !important;
+  }
+
+  #clan-stock-widget .cs-panel {
+    padding: 11px !important;
+    gap: 9px !important;
+  }
+
+  #clan-stock-widget .cs-number strong {
+    font-size: 22px !important;
+  }
+}
+</style>
+</body>
+</html>
+
+<style>
+/* 마감 시간 위치 변경 */
+#pricePage .product-description-row {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 5px !important;
+}
+
+#pricePage .product-description-row .product-description {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+#pricePage .product-description-row .product-deadline {
+  align-self: flex-end !important;
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+  margin-bottom: 2px !important;
+  transform: translateY(2px) !important;
+  color: #ff858f !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  text-shadow: 0 0 5px #ff5555, 0 0 10px #ff3333 !important;
+}
+</style>
+
+<style>
+/* 카테고리 박스에는 마감 시간만 표시 */
+#pricePage .product-card .product-category {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  min-height: 27px !important;
+  padding: 5px 9px !important;
+  box-sizing: border-box !important;
+}
+
+/* 마감 시간 네온 글씨 */
+#pricePage .product-card .product-deadline {
+  display: inline-block !important;
+  color: #ff858f !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  text-shadow:
+    0 0 4px #ff5555,
+    0 0 9px #ff3333 !important;
+}
+
+/* 설명 옆에 있던 기존 마감 표시 제거 */
+#pricePage .product-description-row .product-deadline {
+  display: none !important;
+}
+</style>
+
+<style>
+/* 2027 수능 할인 팝업 제거 */
+#jy-exam-popup {
+  display: none !important;
+}
+</style>
 
 </body>
 </html>

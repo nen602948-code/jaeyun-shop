@@ -10,33 +10,37 @@ const NOTICE_KEY = "jaeyunShopNoticeHiddenUntil";
 
 /* 1. 상품 데이터 */
 
+
 const products = [
-    {
-    id: "clan15",
+  {
+    id: "weapon20",
     name: "기본무기 20강",
     category: "reboot",
     categoryName: "기본무기 20강",
     description: "기본무기 1강에서 20강까지 대리입니다.",
     price: 50000,
-    image: "기본무기 20강.png"
+    image: "기본무기 20강.png",
+    deadline: "소요시간 : 4시간 30분 "
   },
   {
-    id: "clan15",
+    id: "ticket1000",
     name: "강화티켓 1000장",
     category: "reboot",
     categoryName: "강화티켓 1000장",
     description: "강화티켓 1000장 대리 입니다.",
     price: 20000,
-    image: "강화티켓 1000장.png"
+    image: "강화티켓 1000장.png",
+    deadline: "소요시간 : 4시간 "
   },
   {
-    id: "clan15",
+    id: "ticket100",
     name: "강화티켓 100장",
     category: "reboot",
     categoryName: "강화티켓 100장",
     description: "강화티켓 100장 대리 입니다.",
     price: 2000,
-    image: "강화티켓100장.png"
+    image: "강화티켓100장.png",
+    deadline: "소요시간 : 30분 "
   },
   {
     id: "clan15",
@@ -45,7 +49,8 @@ const products = [
     categoryName: "클랜 미네랄",
     description: "1레벨부터 15레벨까지 클랜 제작 서비스입니다. 자세한 내용은 문의해 주세요.",
     price: 420000,
-    image: "15렙.png"
+    image: "15렙.png",
+    deadline: "일정 조율 필요"
   },
   {
     id: "clan1000",
@@ -54,7 +59,8 @@ const products = [
     categoryName: "클랜 미네랄",
     description: "클랜 미네랄 1000만입니다.",
     price: 40000,
-    image: "천만대청.png"
+    image: "천만대청.png",
+    deadline: "재고의 따라 다름(재고X = 1시간)"
   },
   {
     id: "clan500",
@@ -63,7 +69,8 @@ const products = [
     categoryName: "클랜 미네랄",
     description: "클랜 미네랄 500만입니다.",
     price: 19000,
-    image: "오백.png"
+    image: "오백.png",
+    deadline: "재고의 따라 다름(재고X = 30분)"
   },
   {
     id: "exp99",
@@ -72,7 +79,8 @@ const products = [
     categoryName: "경험치",
     description: "1레벨부터 99레벨까지 육성해 드립니다.",
     price: 90000,
-    image: "으하핳하.png"
+    image: "으하핳하.png",
+    deadline: "소요시간 : 1일 이상"
   },
   {
     id: "reboot60",
@@ -81,7 +89,8 @@ const products = [
     categoryName: "리부트",
     description: "원하시는 직업의 레벨을 60까지 올려드립니다.",
     price: 13000,
-    image: "리부트레벨1.png"
+    image: "리부트레벨1.png",
+    deadline: "소요시간 : 1시간 5분 이상"
   },
   {
     id: "reboot80",
@@ -90,7 +99,8 @@ const products = [
     categoryName: "리부트",
     description: "원하시는 직업의 레벨을 60부터 80까지 올려드립니다.",
     price: 55000,
-    image: "리부트 60레벨 80레벨.png"
+    image: "리부트 60레벨 80레벨.png",
+    deadline: "소요시간 : 4시간 이상 "
   },
   {
     id: "exp50",
@@ -99,7 +109,8 @@ const products = [
     categoryName: "경험치",
     description: "50레벨 육성 서비스입니다.",
     price: 1000,
-    image: "경험치50.png"
+    image: "경험치50.png",
+    deadline: "소요시간 : 30분"
   },
   {
     id: "exp100",
@@ -108,7 +119,8 @@ const products = [
     categoryName: "경험치",
     description: "100만 경험치 획득 서비스입니다.",
     price: 20000,
-    image: "슈우웃.png"
+    image: "슈우웃.png",
+    deadline: "소요시간 :2시간 "
   },
   {
     id: "mineral100",
@@ -117,7 +129,8 @@ const products = [
     categoryName: "미네랄",
     description: "미네랄 100만 단위",
     price: 9500,
-    image: "100만.png"
+    image: "100만.png",
+    deadline: "소요시간 : 1시간 5분 "
   },
   {
     id: "mineral500",
@@ -126,7 +139,8 @@ const products = [
     categoryName: "미네랄",
     description: "미네랄 500만 단위",
     price: 45000,
-    image: "500만.png"
+    image: "500만.png",
+    deadline: "소요시간 : 4시간30분"
   },
   {
     id: "mineral1000",
@@ -135,7 +149,8 @@ const products = [
     categoryName: "미네랄",
     description: "미네랄 1000만 단위",
     price: 80000,
-    image: "1000만.png"
+    image: "1000만.png",
+    deadline: "소요시간 : 1일 "
   },
   {
     id: "clan100",
@@ -144,7 +159,8 @@ const products = [
     categoryName: "클랜 미네랄",
     description: "클랜 미네랄 100만입니다.",
     price: 4000,
-    image: "500만클미.png"
+    image: "500만클미.png",
+    deadline: "재고의 따라 다름 (재고X = 20분)"
   },
   {
     id: "aram1000",
@@ -153,7 +169,8 @@ const products = [
     categoryName: "차원탐정 아람",
     description: "차원탐정 아람 와처 코인 1,000개입니다. 1000개당 가격입니다.",
     price: 300,
-    image: "처언개.png"
+    image: "처언개.png",
+    deadline: "마감 시간 입력"
   },
   {
     id: "aram10000",
@@ -162,7 +179,8 @@ const products = [
     categoryName: "차원탐정 아람",
     description: "차원탐정 아람 와처 코인 10,000개입니다.",
     price: 3000,
-    image: "일만개.png"
+    image: "일만개.png",
+    deadline: "마감 시간 입력"
   },
   {
     id: "aram50000",
@@ -171,7 +189,8 @@ const products = [
     categoryName: "차원탐정 아람",
     description: "차원탐정 아람 와처 코인 50,000개입니다.",
     price: 15000,
-    image: "오망개.png"
+    image: "오망개.png",
+    deadline: "마감 시간 입력"
   },
   {
     id: "aram100000",
@@ -180,9 +199,11 @@ const products = [
     categoryName: "차원탐정 아람",
     description: "차원탐정 아람 와처 코인 100,000개입니다.",
     price: 30000,
-    image: "십만카이.png"
+    image: "십만카이.png",
+    deadline: "마감 시간 입력"
   }
 ];
+
 
 /* 2. 공통 도구 */
 
@@ -283,7 +304,7 @@ function cartTotal() {
   return cartDetails().reduce((sum, item) => sum + item.subtotal, 0);
 }
 
-/* 4. 상품 카드 */
+
 
 function createProductCard(product) {
   const card = document.createElement("article");
@@ -291,21 +312,23 @@ function createProductCard(product) {
   card.dataset.productId = product.id;
   card.dataset.category = product.category;
 
+  // 상품 이미지
   const imageArea = document.createElement("div");
   imageArea.className = "product-image";
 
   const discountBadge = document.createElement("span");
   discountBadge.className = "product-discount-badge";
-if (product.category !== "reboot") {
-  discountBadge.textContent = "✦ 할인중";
-  imageArea.appendChild(discountBadge);
-}
+
+  if (product.category !== "reboot") {
+    discountBadge.textContent = "✦ 할인중";
+    imageArea.appendChild(discountBadge);
+  }
 
   const fallback = document.createElement("div");
   fallback.className = "product-image-fallback";
 
   const icon = document.createElement("strong");
-  icon.textContent = product.category === "aram" ? "🌌" : "🌌";
+  icon.textContent = "🌌";
 
   const logo = document.createElement("span");
   logo.textContent = "JAEYUN SHOP";
@@ -328,30 +351,80 @@ if (product.category !== "reboot") {
 
   imageArea.append(fallback, img);
 
+  // 상품 정보
   const info = document.createElement("div");
   info.className = "product-info";
 
+  // 카테고리 박스
   const category = document.createElement("span");
   category.className = "product-category";
-  category.textContent = product.categoryName;
 
+  // 기존 카테고리 글자는 표시하지 않음
+  category.textContent = "";
+
+  // 마감 시간은 카테고리 박스 안에만 표시
+  const deadline = document.createElement("span");
+  deadline.className = "product-deadline";
+  deadline.textContent = product.deadline || "";
+
+
+deadline.style.cssText = `
+  display: inline-block !important;
+  color: #ff929b !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  text-shadow:
+    0 0 4px #ff5555,
+    0 0 8px #ff3333,
+    0 0 13px #ff2222 !important;
+`;
+
+category.style.cssText = `
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 34px !important;
+  padding: 6px 10px !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+`;
+
+
+  category.appendChild(deadline);
+
+  // 상품명
   const name = document.createElement("h3");
   name.textContent = product.name;
 
+  // 상품 설명
   const description = document.createElement("p");
   description.className = "product-description";
   description.textContent = product.description;
 
+  // 설명에는 마감 시간을 넣지 않음
+  const descriptionRow = document.createElement("div");
+  descriptionRow.className = "product-description-row";
+  descriptionRow.appendChild(description);
+
+  // 가격
   const price = document.createElement("div");
   price.className = "product-price";
-  price.append(document.createTextNode(
-    Number(product.price).toLocaleString("ko-KR")
-  ));
+
+  price.append(
+    document.createTextNode(
+      Number(product.price).toLocaleString("ko-KR")
+    )
+  );
 
   const won = document.createElement("small");
   won.textContent = "원";
   price.append(won);
 
+  // 장바구니 버튼
   const buttons = document.createElement("div");
   buttons.className = "product-buttons";
 
@@ -365,11 +438,21 @@ if (product.category !== "reboot") {
   });
 
   buttons.append(addButton);
-  info.append(category, name, description, price, buttons);
+
+  // 상품 카드 조립
+  info.append(
+    category,
+    name,
+    descriptionRow,
+    price,
+    buttons
+  );
+
   card.append(imageArea, info);
 
   return card;
 }
+
 
 /* 5. 상품 필터 및 검색 */
 
