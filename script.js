@@ -48,7 +48,7 @@ const products = [
     category: "clan",
     categoryName: "클랜 미네랄",
     description: "1레벨부터 15레벨까지 클랜 제작 서비스입니다. 자세한 내용은 문의해 주세요.",
-    price: 420000,
+    price: 400000,
     image: "15렙.png",
     deadline: "일정 조율 필요"
   },
@@ -58,7 +58,7 @@ const products = [
     category: "clan",
     categoryName: "클랜 미네랄",
     description: "클랜 미네랄 1000만입니다.",
-    price: 40000,
+    price: 30000,
     image: "천만대청.png",
     deadline: "재고의 따라 다름(재고X = 1시간)"
   },
@@ -68,7 +68,7 @@ const products = [
     category: "clan",
     categoryName: "클랜 미네랄",
     description: "클랜 미네랄 500만입니다.",
-    price: 19000,
+    price: 15000,
     image: "오백.png",
     deadline: "재고의 따라 다름(재고X = 30분)"
   },
@@ -108,7 +108,7 @@ const products = [
     category: "exp",
     categoryName: "경험치",
     description: "50레벨 육성 서비스입니다.",
-    price: 1000,
+    price: 4000,
     image: "경험치50.png",
     deadline: "소요시간 : 30분"
   },
@@ -128,7 +128,7 @@ const products = [
     category: "mineral",
     categoryName: "미네랄",
     description: "미네랄 100만 단위",
-    price: 9500,
+    price: 9000,
     image: "100만.png",
     deadline: "소요시간 : 1시간 5분 "
   },
@@ -138,7 +138,7 @@ const products = [
     category: "mineral",
     categoryName: "미네랄",
     description: "미네랄 500만 단위",
-    price: 45000,
+    price: 40000,
     image: "500만.png",
     deadline: "소요시간 : 4시간30분"
   },
@@ -148,7 +148,7 @@ const products = [
     category: "mineral",
     categoryName: "미네랄",
     description: "미네랄 1000만 단위",
-    price: 80000,
+    price: 70000,
     image: "1000만.png",
     deadline: "소요시간 : 1일 "
   },
@@ -158,7 +158,7 @@ const products = [
     category: "clan",
     categoryName: "클랜 미네랄",
     description: "클랜 미네랄 100만입니다.",
-    price: 4000,
+    price: 3000,
     image: "500만클미.png",
     deadline: "재고의 따라 다름 (재고X = 20분)"
   },
@@ -201,7 +201,17 @@ const products = [
     price: 30000,
     image: "십만카이.png",
     deadline: "마감 시간 입력"
-  }
+  },
+{
+  id: "magicgo",
+  name: "마법고 상품명",
+  category: "magicgo",
+  categoryName: "마법고",
+  description: "마법고 서비스입니다.",
+  price: 10000,
+  image: "100만.png",
+  deadline: "마감 시간 입력"
+},
 ];
 
 
@@ -506,6 +516,12 @@ function renderHomeProducts() {
 
 function selectCategory(category) {
   activeCategory = category || "all";
+
+  // 카테고리 변경 시 검색어 초기화
+  searchKeyword = "";
+
+  const search = $("#priceSearchInput");
+  if (search) search.value = "";
 
   $$(".filter-chip").forEach(button => {
     button.classList.toggle(
