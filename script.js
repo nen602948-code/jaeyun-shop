@@ -1,252 +1,544 @@
+
 "use strict";
 
 /* =========================================
-   JAEYUN SHOP
+   JAEYUN SHOP SETTINGS
 ========================================= */
 
-const CHAT_URL = "https://open.kakao.com/o/s6kZv0Ni";
-const CART_KEY = "jaeyunShopCartV2";
-const NOTICE_KEY = "jaeyunShopNoticeHiddenUntil";
+const CONFIG = {
+  chatUrl: "https://open.kakao.com/o/s6kZv0Ni",
+  cartKey: "jaeyunShopCartV5"
+};
 
-/* 1. 상품 데이터 */
+let currentCategory = "전체";
+let cart = [];
+let selectedProduct = null;
+let detailQuantity = 1;
+let selectedOptions = new Set();
 
+/* =========================================
+   PRODUCT DATABASE
+========================================= */
 
 const products = [
   {
-    id: "weapon20",
-    name: "기본무기 20강",
-    category: "reboot",
-    categoryName: "기본무기 20강",
-    description: "기본무기 1강에서 20강까지 대리입니다.",
-    price: 50000,
-    image: "기본무기 20강.png",
-    deadline: "소요시간 : 4시간 30분 "
+    id: 1,
+    name: "리부트 대리 서비스",
+    category: "리부트",
+    icon: "⚡",
+    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85",
+    price: null,
+    description: "리부트 관련 대리 서비스입니다. 자세한 작업 내용과 진행 일정은 문의해 주세요.",
+    options: [
+      {
+        id: "fast",
+        name: "빠른 마감",
+        description: "우선 작업 진행 옵션",
+        price: 500
+      },
+      {
+        id: "priority",
+        name: "우선 예약",
+        description: "예약 순서 우선 배정",
+        price: 1000
+      }
+    ]
   },
   {
-    id: "ticket1000",
-    name: "강화티켓 1000장",
-    category: "reboot",
-    categoryName: "강화티켓 1000장",
-    description: "강화티켓 1000장 대리 입니다.",
-    price: 20000,
-    image: "강화티켓 1000장.png",
-    deadline: "소요시간 : 4시간 "
+    id: 2,
+    name: "경험치 대리 작업",
+    category: "경험치",
+    icon: "✦",
+    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85",
+    price: null,
+    description: "경험치 작업 서비스입니다. 원하는 목표와 작업 조건을 문의해 주세요.",
+    options: [
+      {
+        id: "fast",
+        name: "빠른 마감",
+        description: "우선 작업 진행 옵션",
+        price: 500
+      },
+      {
+        id: "priority",
+        name: "우선 예약",
+        description: "예약 순서 우선 배정",
+        price: 1000
+      }
+    ]
   },
   {
-    id: "ticket100",
-    name: "강화티켓 100장",
-    category: "reboot",
-    categoryName: "강화티켓 100장",
-    description: "강화티켓 100장 대리 입니다.",
-    price: 2000,
-    image: "강화티켓100장.png",
-    deadline: "소요시간 : 30분 "
+    id: 3,
+    name: "미네랄 서비스",
+    category: "미네랄",
+    icon: "💎",
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=85",
+    price: null,
+    description: "미네랄 거래 서비스입니다. 희망 수량과 진행 방법을 문의해 주세요.",
+    options: [
+      {
+        id: "fast",
+        name: "빠른 마감",
+        description: "우선 작업 진행 옵션",
+        price: 500
+      },
+      {
+        id: "priority",
+        name: "우선 예약",
+        description: "예약 순서 우선 배정",
+        price: 1000
+      }
+    ]
   },
   {
-    id: "clan15",
-    name: "15렙 클랜 제작",
-    category: "clan",
-    categoryName: "클랜 미네랄",
-    description: "1레벨부터 15레벨까지 클랜 제작 서비스입니다. 자세한 내용은 문의해 주세요.",
-    price: 400000,
-    image: "15렙.png",
-    deadline: "일정 조율 필요"
+    id: 4,
+    name: "클랜 미네랄 작업",
+    category: "클랜 미네랄",
+    icon: "◆",
+    image: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=900&q=85",
+    price: null,
+    description: "클랜 미네랄 작업 서비스입니다. 작업 조건은 상담을 통해 안내합니다.",
+    options: [
+      {
+        id: "fast",
+        name: "빠른 마감",
+        description: "우선 작업 진행 옵션",
+        price: 500
+      },
+      {
+        id: "priority",
+        name: "우선 예약",
+        description: "예약 순서 우선 배정",
+        price: 1000
+      }
+    ]
   },
   {
-    id: "clan1000",
-    name: "클랜 미네랄 1000만",
-    category: "clan",
-    categoryName: "클랜 미네랄",
-    description: "클랜 미네랄 1000만입니다.",
-    price: 30000,
-    image: "천만대청.png",
-    deadline: "재고의 따라 다름(재고X = 1시간)"
-  },
+  id: 20,
+  name: "마법고 추가컨텐츠 흑룡사무엘",
+  category: "마법고",
+  icon: "✨",
+  image: "흑흑룡사무엘.png",
+  price: 5000,
+  description: "흑룡 사무엘 추가컨텐츠",
+  options: [
+    {
+      id: "fast",
+      name: "빠른마감",
+      description: "빠른마감",
+      price: 200
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
   {
-    id: "clan500",
-    name: "클랜 미네랄 500만",
-    category: "clan",
-    categoryName: "클랜 미네랄",
-    description: "클랜 미네랄 500만입니다.",
-    price: 15000,
-    image: "오백.png",
-    deadline: "재고의 따라 다름(재고X = 30분)"
-  },
+  id: 5,
+  name: "마법고 챕터1 ~ 3",
+  category: "마법고",
+  icon: "✨",
+  image: "초레전드마법고.jpg",
+  price: 11000,
+  description: "마법고 메인챕터 대리 입니다",
+  options: [
+    {
+      id: "fast",
+      name: "빠른 마감",
+      description: "우선 작업 진행 옵션",
+      price: 500
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
   {
-    id: "exp99",
-    name: "경험치 1~99레벨",
-    category: "exp",
-    categoryName: "경험치",
-    description: "1레벨부터 99레벨까지 육성해 드립니다.",
-    price: 90000,
-    image: "으하핳하.png",
-    deadline: "소요시간 : 1일 이상"
-  },
+  id: 6,
+  name: "마법고 교장시험",
+  category: "마법고",
+  icon: "✨",
+  image: "교장시험.png",
+  price: 25000,
+  description: "마법고 교장시험 대리 입니다 원트 클리어 보장합니다.",
+  options: [
+    {
+      id: "fast",
+      name: "빠른 마감",
+      description: "우선 작업 진행 옵션",
+      price: 500
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
   {
-    id: "reboot60",
-    name: "리부트 1~60레벨",
-    category: "reboot",
-    categoryName: "리부트",
-    description: "원하시는 직업의 레벨을 60까지 올려드립니다.",
-    price: 13000,
-    image: "리부트레벨1.png",
-    deadline: "소요시간 : 1시간 5분 이상"
-  },
-  {
-    id: "reboot80",
-    name: "리부트 60~80레벨",
-    category: "reboot",
-    categoryName: "리부트",
-    description: "원하시는 직업의 레벨을 60부터 80까지 올려드립니다.",
-    price: 55000,
-    image: "리부트 60레벨 80레벨.png",
-    deadline: "소요시간 : 4시간 이상 "
-  },
-  {
-    id: "exp50",
-    name: "경험치 1~50레벨",
-    category: "exp",
-    categoryName: "경험치",
-    description: "50레벨 육성 서비스입니다.",
-    price: 4000,
-    image: "경험치50.png",
-    deadline: "소요시간 : 30분"
-  },
-  {
-    id: "exp100",
-    name: "경험치 100만",
-    category: "exp",
-    categoryName: "경험치",
-    description: "100만 경험치 획득 서비스입니다.",
-    price: 20000,
-    image: "슈우웃.png",
-    deadline: "소요시간 :2시간 "
-  },
-  {
-    id: "mineral100",
-    name: "미네랄 100만",
-    category: "mineral",
-    categoryName: "미네랄",
-    description: "미네랄 100만 단위",
-    price: 9000,
-    image: "100만.png",
-    deadline: "소요시간 : 1시간 5분 "
-  },
-  {
-    id: "mineral500",
-    name: "미네랄 500만",
-    category: "mineral",
-    categoryName: "미네랄",
-    description: "미네랄 500만 단위",
-    price: 40000,
-    image: "500만.png",
-    deadline: "소요시간 : 4시간30분"
-  },
-  {
-    id: "mineral1000",
-    name: "미네랄 1000만",
-    category: "mineral",
-    categoryName: "미네랄",
-    description: "미네랄 1000만 단위",
-    price: 70000,
-    image: "1000만.png",
-    deadline: "소요시간 : 1일 "
-  },
-  {
-    id: "clan100",
-    name: "클랜 미네랄 100만",
-    category: "clan",
-    categoryName: "클랜 미네랄",
-    description: "클랜 미네랄 100만입니다.",
-    price: 3000,
-    image: "500만클미.png",
-    deadline: "재고의 따라 다름 (재고X = 20분)"
-  },
-  {
-    id: "aram1000",
-    name: "와처 코인 1,000개",
-    category: "aram",
-    categoryName: "차원탐정 아람",
-    description: "차원탐정 아람 와처 코인 1,000개입니다. 1000개당 가격입니다.",
-    price: 300,
-    image: "처언개.png",
-    deadline: "마감 시간 입력"
-  },
-  {
-    id: "aram10000",
-    name: "와처 코인 10,000개",
-    category: "aram",
-    categoryName: "차원탐정 아람",
-    description: "차원탐정 아람 와처 코인 10,000개입니다.",
-    price: 3000,
-    image: "일만개.png",
-    deadline: "마감 시간 입력"
-  },
-  {
-    id: "aram50000",
-    name: "와처 코인 50,000개",
-    category: "aram",
-    categoryName: "차원탐정 아람",
-    description: "차원탐정 아람 와처 코인 50,000개입니다.",
-    price: 15000,
-    image: "오망개.png",
-    deadline: "마감 시간 입력"
-  },
-  {
-    id: "aram100000",
-    name: "와처 코인 100,000개",
-    category: "aram",
-    categoryName: "차원탐정 아람",
-    description: "차원탐정 아람 와처 코인 100,000개입니다.",
-    price: 30000,
-    image: "십만카이.png",
-    deadline: "마감 시간 입력"
-  },
+  id: 7,
+  name: "마법고 심화 9개 학파 (원하는학파선택)",
+  category: "마법고",
+  icon: "✨",
+  image: "마법고 학파.png",
+  price: 1,
+  description: "마법고 9개중 원하는 학파를 골라서 맡겨주세요",
+  options: [
+    {
+      id: "fire",
+      name: "화염심회",
+      description: "화염심화 대리 작업입니다",
+      price: 300
+    },
+    {
+      id: "fast",
+      name: "바람심화",
+      description: "바람심화 대리 작업입니다",
+      price: 300
+    },
+    {
+      id: "sky",
+      name: "자연심화",
+      description: "자연심화 대리 작업입니다",
+      price: 500
+    },
+    {
+      id: "f",
+      name: "번개심화",
+      description: "번개심화 대리 작업입니다",
+      price: 500
+    },
+    {
+      id: "h",
+      name: "얼음심화",
+      description: "얼음심화 대리 작업입니다",
+      price: 800
+    },
+    {
+      id: "i",
+      name: "빛 심화",
+      description: "빛 심화 대리 작업입니다",
+      price: 1005
+    },
+    {
+      id: "d",
+      name: "대지심화",
+      description: "대지심화 대리 작업입니다",
+      price: 1006
+    },
+    {
+      id: "w",
+      name: "물 심화",
+      description: "물 심화 대리 작업입니다",
+      price: 1007
+    },
+    {
+      id: "dark",
+      name: "어둠 심화",
+      description: "어둠심화 대리 작업입니다",
+      price: 2000
+    },
+    
+  ]
+},
 {
-  id: "magicgo",
-  name: "마법고 상품명",
-  category: "magicgo",
-  categoryName: "마법고",
-  description: "마법고 서비스입니다.",
-  price: 10000,
-  image: "100만.png",
-  deadline: "마감 시간 입력"
+  id: 8,
+  name: "마법고 룬 100만",
+  category: "마법고",
+  icon: "✨",
+  image: "마법고 룬 100만.png",
+  price: 3000,
+  description: "마법고 룬작 대리입니다. 사전에 필요한 준비물은 없습니다.",
+  options: [
+    {
+      id: "fast",
+      name: "빠른 마감",
+      description: "우선 작업 진행 옵션",
+      price: 500
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 9,
+  name: "마법고 룬 500만",
+  category: "마법고",
+  icon: "✨",
+  image: "룬작500만.png",
+  price: 15000,
+  description: "마법고 룬작 대리입니다. 사전에 필요한 준비물은 없습니다.",
+  options: [
+    {
+      id: "fast",
+      name: "빠른 마감",
+      description: "우선 작업 진행 옵션",
+      price: 500
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 10,
+  name: "마법고 룬 1000만",
+  category: "마법고",
+  icon: "✨",
+  image: "룬작천만.png",
+  price: 30000,
+  description: "마법고 룬작 대리입니다. 사전에 필요한 준비물은 없습니다.",
+  options: [
+    {
+      id: "fast",
+      name: "빠른 마감",
+      description: "우선 작업 진행 옵션",
+      price: 500
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 11,
+  name: "마법고 화염 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "화염시험.png",
+  price: 2000,
+  description: "마법고 화염시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 12,
+  name: "마법고 바람 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "바람시험.png",
+  price: 2000,
+  description: "마법고 바람시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 13,
+  name: "마법고 자연 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "자연시험.png",
+  price: 2300,
+  description: "마법고 바람시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 14,
+  name: "마법고 번개 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "번개시험.png",
+  price: 2300,
+  description: "마법고 번개시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 15,
+  name: "마법고 얼음 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "얼음시험.png",
+  price: 2500,
+  description: "마법고 얼음시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 16,
+  name: "마법고 빛 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "빛 시험.png",
+  price: 2500,
+  description: "마법고 빛 시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 17,
+  name: "마법고 대지 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "대지시험.png",
+  price: 2800,
+  description: "마법고 대지 시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 18,
+  name: "마법고 물 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "물 시험.png",
+  price: 2500,
+  description: "마법고 물 시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
+},
+{
+  id: 19,
+  name: "마법고 어둠 시험",
+  category: "마법고",
+  icon: "✨",
+  image: "어둠시험.png",
+  price: 2500,
+  description: "마법고 어둠 시험",
+  options: [
+    {
+      id: "fast",
+      name: "재료까지 모아주세요",
+      description: "재료 10개 획득",
+      price: 800
+    },
+    {
+      id: "priority",
+      name: "우선 예약",
+      description: "예약 순서 우선 배정",
+      price: 1000
+    }
+  ]
 },
 ];
 
 
-/* 2. 공통 도구 */
 
-const $ = (selector, parent = document) =>
-  parent.querySelector(selector);
+/* =========================================
+   COMMON FUNCTIONS
+========================================= */
 
-const $$ = (selector, parent = document) =>
-  Array.from(parent.querySelectorAll(selector));
+const $ = selector => document.querySelector(selector);
 
-const money = amount =>
-  Number(amount).toLocaleString("ko-KR") + "원";
-
-function safeStorageGet(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function safeStorageSet(key, value) {
-  try {
-    localStorage.setItem(key, value);
-    return true;
-  } catch {
-    return false;
-  }
-}
+const formatPrice = price =>
+  Number(price).toLocaleString("ko-KR") + "원";
 
 function showToast(message) {
   const toast = $("#toast");
-  if (!toast) return;
-
   toast.textContent = message;
   toast.classList.add("show");
 
@@ -254,823 +546,942 @@ function showToast(message) {
 
   showToast.timer = setTimeout(() => {
     toast.classList.remove("show");
-  }, 2300);
+  }, 2200);
 }
 
-/* 3. 장바구니 */
+function getProduct(id) {
+  return products.find(product => product.id === Number(id));
+}
+
+function getOption(product, optionId) {
+  return (product.options || []).find(option => option.id === optionId);
+}
+
+function syncBodyScroll() {
+  const cartOpen = $("#cartOverlay").classList.contains("show");
+  const detailOpen = $("#detailOverlay").classList.contains("show");
+  const termsOpen = $("#termsOverlay").classList.contains("show");
+
+  document.body.style.overflow =
+    cartOpen || detailOpen || termsOpen ? "hidden" : "";
+}
+
+/* =========================================
+   PAGE NAVIGATION
+========================================= */
+
+function setActiveNav(target) {
+  document.querySelectorAll(".floating-item[data-target]")
+    .forEach(item => {
+      item.classList.toggle(
+        "active",
+        item.dataset.target === target
+      );
+    });
+}
+
+function goTo(target) {
+  const homePage = $("#homePage");
+  const servicePage = $("#servicePage");
+  const guidePage = $("#guidePage");
+
+  homePage.hidden = true;
+  servicePage.hidden = true;
+  guidePage.hidden = true;
+
+  if (target === "products" || target === "services") {
+    servicePage.hidden = false;
+    setActiveNav("products");
+  } else if (target === "guide") {
+    guidePage.hidden = false;
+    setActiveNav("guide");
+  } else {
+    homePage.hidden = false;
+    setActiveNav("home");
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "instant"
+  });
+}
+
+/* =========================================
+   CART STORAGE
+========================================= */
 
 function loadCart() {
   try {
-    const saved = safeStorageGet(CART_KEY);
-    if (!saved) return [];
+    const saved = JSON.parse(localStorage.getItem(CONFIG.cartKey));
 
-    const parsed = JSON.parse(saved);
-    if (!Array.isArray(parsed)) return [];
+    if (!Array.isArray(saved)) return [];
 
-    return parsed
-      .filter(item => products.some(product => product.id === item.id))
-      .map(item => ({
-        id: item.id,
-        quantity: Math.max(1, Math.floor(Number(item.quantity) || 1))
-      }));
-  } catch {
+    return saved
+      .filter(item =>
+        Number.isInteger(item.id) &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0 &&
+        getProduct(item.id)
+      )
+      .map(item => {
+        const product = getProduct(item.id);
+
+        const options = Array.isArray(item.options)
+          ? [...new Set(item.options)].filter(id =>
+              getOption(product, id)
+            )
+          : [];
+
+        return {
+          id: item.id,
+          quantity: Math.min(item.quantity, 999),
+          options
+        };
+      });
+  } catch (error) {
+    console.error("Cart loading error:", error);
     return [];
   }
 }
 
-let cart = loadCart();
-
 function saveCart() {
-  const saved = safeStorageSet(CART_KEY, JSON.stringify(cart));
-
-  renderCart();
-  updateCartCount();
-
-  if (!saved) {
-    showToast("브라우저 저장이 제한되어 있을 수 있어요.");
+  try {
+    localStorage.setItem(
+      CONFIG.cartKey,
+      JSON.stringify(cart)
+    );
+  } catch (error) {
+    console.error("Cart saving error:", error);
+    showToast("장바구니 저장에 실패했습니다.");
   }
 }
 
-function cartDetails() {
-  return cart
-    .map(item => {
-      const product = products.find(p => p.id === item.id);
-      if (!product) return null;
+/* =========================================
+   PRODUCT RENDER
+========================================= */
 
-      return {
-        ...product,
-        quantity: item.quantity,
-        subtotal: product.price * item.quantity
-      };
-    })
-    .filter(Boolean);
-}
-
-function cartQuantity() {
-  return cart.reduce((sum, item) => sum + item.quantity, 0);
-}
-
-function cartTotal() {
-  return cartDetails().reduce((sum, item) => sum + item.subtotal, 0);
-}
-
-
-
-function createProductCard(product) {
-  const card = document.createElement("article");
-  card.className = "product-card";
-  card.dataset.productId = product.id;
-  card.dataset.category = product.category;
-
-  // 상품 이미지
-  const imageArea = document.createElement("div");
-  imageArea.className = "product-image";
-
-  const discountBadge = document.createElement("span");
-  discountBadge.className = "product-discount-badge";
-
-  if (product.category !== "reboot") {
-    discountBadge.textContent = "✦ 할인중";
-    imageArea.appendChild(discountBadge);
-  }
-
-  const fallback = document.createElement("div");
-  fallback.className = "product-image-fallback";
-
-  const icon = document.createElement("strong");
-  icon.textContent = "🌌";
-
-  const logo = document.createElement("span");
-  logo.textContent = "JAEYUN SHOP";
-
-  fallback.append(icon, logo);
-
-  const img = document.createElement("img");
-  img.src = product.image;
-  img.alt = product.name + " 이미지";
-  img.loading = "lazy";
-
-  img.addEventListener("load", () => {
-    imageArea.classList.add("has-image");
-  });
-
-  img.addEventListener("error", () => {
-    imageArea.classList.remove("has-image");
-    img.style.display = "none";
-  });
-
-  imageArea.append(fallback, img);
-
-  // 상품 정보
-  const info = document.createElement("div");
-  info.className = "product-info";
-
-  // 카테고리 박스
-  const category = document.createElement("span");
-  category.className = "product-category";
-
-  // 기존 카테고리 글자는 표시하지 않음
-  category.textContent = "";
-
-  // 마감 시간은 카테고리 박스 안에만 표시
-  const deadline = document.createElement("span");
-  deadline.className = "product-deadline";
-  deadline.textContent = product.deadline || "";
-
-
-deadline.style.cssText = `
-  display: inline-block !important;
-  color: #ff929b !important;
-  font-size: 11px !important;
-  font-weight: 900 !important;
-  line-height: 1.4 !important;
-  white-space: nowrap !important;
-  text-align: center !important;
-  text-shadow:
-    0 0 4px #ff5555,
-    0 0 8px #ff3333,
-    0 0 13px #ff2222 !important;
-`;
-
-category.style.cssText = `
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  min-height: 34px !important;
-  padding: 6px 10px !important;
-  box-sizing: border-box !important;
-  text-align: center !important;
-`;
-
-
-  category.appendChild(deadline);
-
-  // 상품명
-  const name = document.createElement("h3");
-  name.textContent = product.name;
-
-  // 상품 설명
-  const description = document.createElement("p");
-  description.className = "product-description";
-  description.textContent = product.description;
-
-  // 설명에는 마감 시간을 넣지 않음
-  const descriptionRow = document.createElement("div");
-  descriptionRow.className = "product-description-row";
-  descriptionRow.appendChild(description);
-
-  // 가격
-  const price = document.createElement("div");
-  price.className = "product-price";
-
-  price.append(
-    document.createTextNode(
-      Number(product.price).toLocaleString("ko-KR")
-    )
-  );
-
-  const won = document.createElement("small");
-  won.textContent = "원";
-  price.append(won);
-
-  // 장바구니 버튼
-  const buttons = document.createElement("div");
-  buttons.className = "product-buttons";
-
-  const addButton = document.createElement("button");
-  addButton.type = "button";
-  addButton.className = "add-cart-btn";
-  addButton.textContent = "+ 장바구니 담기";
-
-  addButton.addEventListener("click", () => {
-    addToCart(product.id);
-  });
-
-  buttons.append(addButton);
-
-  // 상품 카드 조립
-  info.append(
-    category,
-    name,
-    descriptionRow,
-    price,
-    buttons
-  );
-
-  card.append(imageArea, info);
-
-  return card;
-}
-
-
-/* 5. 상품 필터 및 검색 */
-
-let activeCategory = "reboot";
-let searchKeyword = "";
-
-function getFilteredProducts() {
-  const keyword = searchKeyword.trim().toLowerCase();
-
-  return products.filter(product => {
-    const categoryMatches =
-      activeCategory === "all" ||
-      product.category === activeCategory;
-
-    const text = [
-      product.name,
-      product.categoryName,
-      product.description
-    ].join(" ").toLowerCase();
-
-    return categoryMatches && text.includes(keyword);
-  });
-}
-
-function renderProductList() {
+function renderProducts() {
   const list = $("#productList");
-  if (!list) return;
+  const keyword = $("#productSearch").value.trim().toLowerCase();
 
-  list.replaceChildren();
+  const filtered = products.filter(product => {
+    const categoryMatch =
+      currentCategory === "전체" ||
+      product.category === currentCategory;
 
-  const filtered = getFilteredProducts();
+    const keywordMatch =
+      product.name.toLowerCase().includes(keyword) ||
+      product.category.toLowerCase().includes(keyword) ||
+      product.description.toLowerCase().includes(keyword);
 
-  filtered.forEach(product => {
-    list.append(createProductCard(product));
+    return categoryMatch && keywordMatch;
   });
 
-  const empty = $("#emptyState");
-  if (empty) empty.hidden = filtered.length > 0;
-}
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        검색 결과가 없습니다.
+      </div>
+    `;
+    return;
+  }
 
-function renderHomeProducts() {
-  const list = $("#homeProducts");
-  if (!list) return;
+  list.innerHTML = filtered.map(product => `
+    <article class="product">
+      <div class="product-image-wrap">
+        <img
+          class="product-image"
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+          data-product-image="${product.id}"
+        >
+      </div>
 
-  list.replaceChildren();
+      <div class="product-content">
+        <div class="product-category">${product.category}</div>
 
-  products.slice(0, 4).forEach(product => {
-    list.append(createProductCard(product));
+        <div class="product-name">${product.name}</div>
+
+        <div class="product-price">
+          ${product.price === null
+            ? "가격 문의"
+            : formatPrice(product.price)}
+        </div>
+
+        <button
+          class="product-button"
+          data-detail="${product.id}"
+        >
+          상품 상세 보기 →
+        </button>
+      </div>
+    </article>
+  `).join("");
+
+  list.querySelectorAll("[data-product-image]").forEach(image => {
+    image.addEventListener("error", () => {
+      const wrap = image.parentElement;
+      const product = getProduct(image.dataset.productImage);
+
+      wrap.innerHTML = `
+        <div class="product-image-fallback">
+          ${product ? product.icon : "✦"}
+        </div>
+      `;
+    }, { once: true });
   });
 }
 
 function selectCategory(category) {
-  activeCategory = category || "all";
+  currentCategory = category;
 
-  // 카테고리 변경 시 검색어 초기화
-  searchKeyword = "";
-
-  const search = $("#priceSearchInput");
-  if (search) search.value = "";
-
-  $$(".filter-chip").forEach(button => {
-    button.classList.toggle(
-      "selected",
-      (button.dataset.filter || "all") === activeCategory
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle(
+      "active",
+      tab.dataset.category === category
     );
   });
 
-  renderProductList();
+  document.querySelectorAll(".category-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.category === category
+    );
+  });
+
+  $("#productSearch").value = "";
+  $(".search-box").classList.remove("has-value");
+
+  renderProducts();
+  goTo("products");
 }
 
-function setupSearchAndFilters() {
-  $$(".filter-chip").forEach(button => {
-    button.addEventListener("click", () => {
-      selectCategory(button.dataset.filter || "all");
-    });
-  });
+/* =========================================
+   CART PRICE CALCULATION
+========================================= */
 
-  const search = $("#priceSearchInput");
+function getItemUnitPrice(item) {
+  const product = getProduct(item.id);
+  if (!product) return 0;
 
-  if (search) {
-    search.addEventListener("input", () => {
-      searchKeyword = search.value;
-      renderProductList();
-    });
-  }
+  const extraPrice = item.options.reduce((sum, optionId) => {
+    const option = getOption(product, optionId);
+    return sum + (option ? option.price : 0);
+  }, 0);
 
-  $("#clearSearch")?.addEventListener("click", () => {
-    if (search) search.value = "";
-    searchKeyword = "";
-    renderProductList();
-    search?.focus();
-  });
-
-  $$(".category-card").forEach(button => {
-    button.addEventListener("click", () => {
-      selectCategory(button.dataset.category || "all");
-      showPage("price");
-    });
-  });
+  return (product.price || 0) + extraPrice;
 }
 
-/* 6. 페이지 이동 */
-
-const pageMap = {
-  home: "homePage",
-  price: "pricePage",
-  cart: "cartPage",
-  order: "orderPage",
-  rules: "rulesPage"
-};
-
-function showPage(pageName) {
-  const targetId = pageMap[pageName];
-  if (!targetId) return;
-
-  Object.entries(pageMap).forEach(([name, id]) => {
-    const page = document.getElementById(id);
-    if (page) {
-      page.classList.toggle("active", name === pageName);
-    }
-  });
-
-  $$(".nav-item").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === pageName);
-  });
-
-  if (pageName === "cart") renderCart();
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function getCartTotal() {
+  return cart.reduce((sum, item) => {
+    return sum + getItemUnitPrice(item) * item.quantity;
+  }, 0);
 }
 
-function setupNavigation() {
-  $$("[data-page]").forEach(button => {
-    button.addEventListener("click", event => {
-      const pageName = button.dataset.page;
-      if (!pageMap[pageName]) return;
+/* =========================================
+   ADD TO CART
+========================================= */
 
-      event.preventDefault();
-      showPage(pageName);
-    });
-  });
-
-  $("#cartOpen")?.addEventListener("click", () => {
-    showPage("cart");
-  });
-}
-
-/* 7. 장바구니 기능 */
-
-function addToCart(productId) {
-  const product = products.find(item => item.id === productId);
+function addCart(id, quantity = 1, optionIds = []) {
+  const product = getProduct(id);
   if (!product) return;
 
-  const existing = cart.find(item => item.id === productId);
+  const options = [...new Set(optionIds)]
+    .filter(optionId => getOption(product, optionId))
+    .sort();
 
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({ id: productId, quantity: 1 });
-  }
-
-  saveCart();
-  showToast(product.name + " 상품을 담았어요.");
-}
-
-function removeFromCart(productId) {
-  cart = cart.filter(item => item.id !== productId);
-  saveCart();
-  showToast("상품을 삭제했어요.");
-}
-
-function updateCartCount() {
-  const count = cartQuantity();
-
-  const headerCount = $("#cartCount");
-  if (headerCount) headerCount.textContent = count;
-
-  const navCount = $("#navCartCount");
-  if (navCount) {
-    navCount.textContent = count;
-    navCount.hidden = count === 0;
-  }
-
-  const summaryCount = $("#summaryCount");
-  if (summaryCount) summaryCount.textContent = count + "개";
-}
-
-function renderCart() {
-  const list = $("#cartItems");
-  if (!list) return;
-
-  list.replaceChildren();
-
-  const details = cartDetails();
-
-  details.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "cart-item";
-
-    const icon = document.createElement("div");
-    icon.className = "cart-item-icon";
-    icon.textContent = item.category === "aram" ? "🌌" : "🌌";
-
-    const info = document.createElement("div");
-    info.className = "cart-item-info";
-
-    const name = document.createElement("strong");
-    name.textContent = item.name;
-
-    const quantity = document.createElement("small");
-    quantity.textContent = money(item.price) + " × " + item.quantity + "개";
-
-    info.append(name, quantity);
-
-    const right = document.createElement("div");
-    right.className = "cart-item-right";
-
-    const subtotal = document.createElement("strong");
-    subtotal.textContent = money(item.subtotal);
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-item";
-    remove.textContent = "삭제";
-    remove.addEventListener("click", () => removeFromCart(item.id));
-
-    right.append(subtotal, remove);
-    row.append(icon, info, right);
-    list.append(row);
-  });
-
-  const empty = $("#cartEmpty");
-  if (empty) empty.hidden = details.length > 0;
-
-  const summary = $("#cartSummary");
-  if (summary) summary.hidden = details.length === 0;
-
-  const total = $("#cartTotalPrice");
-  if (total) total.textContent = money(cartTotal());
-
-  updateCartCount();
-}
-
-function setupCartControls() {
-  $("#clearCart")?.addEventListener("click", () => {
-    if (cart.length === 0) {
-      showToast("장바구니가 이미 비어 있어요.");
-      return;
-    }
-
-    cart = [];
-    saveCart();
-    showToast("장바구니를 비웠어요.");
-  });
-}
-
-/* 8. 주문 양식 복사 */
-
-function buildOrderForm() {
-  const details = cartDetails();
-
-  if (details.length === 0) {
-    return [
-      "[재윤샵 주문 양식]",
-      "",
-      "닉네임:",
-      "주문 상품:",
-      "요청 사항:"
-    ].join("\n");
-  }
-
-  const lines = details.map((item, index) =>
-    `${index + 1}. ${item.name} × ${item.quantity}개 - ${money(item.subtotal)}`
+  const existing = cart.find(item =>
+    item.id === product.id &&
+    JSON.stringify(item.options) === JSON.stringify(options)
   );
 
-  return [
-    "[재윤샵 주문 양식]",
-    "",
-    ...lines,
-    "",
-    "총 예상 금액: " + money(cartTotal()),
-    "",
-    "닉네임:",
-    "요청 사항:",
-    "",
-    "※ 주문 내용을 확인한 후 상담을 진행해 주세요."
-  ].join("\n");
+  if (existing) {
+    existing.quantity = Math.min(
+      existing.quantity + quantity,
+      999
+    );
+  } else {
+    cart.push({
+      id: product.id,
+      quantity: Math.min(quantity, 999),
+      options
+    });
+  }
+
+  saveCart();
+  updateCart();
+  showToast("장바구니에 담았습니다.");
 }
 
-async function copyOrderForm() {
+/* =========================================
+   QUANTITY CONTROL
+========================================= */
+
+function changeQuantity(id, amount, optionKey) {
+  const item = cart.find(item =>
+    item.id === Number(id) &&
+    JSON.stringify(item.options) === optionKey
+  );
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(target => target !== item);
+  }
+
+  saveCart();
+  updateCart();
+}
+
+/* =========================================
+   CART RENDER
+========================================= */
+
+function updateCart() {
+  const count = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  $("#cartCount").textContent = count;
+  $("#sideCartCount").textContent = count;
+  $("#cartTotal").textContent = formatPrice(getCartTotal());
+
+  const hasInquiryProduct = cart.some(item => {
+    const product = getProduct(item.id);
+    return product && product.price === null;
+  });
+
+  $("#cartPriceNotice").textContent = hasInquiryProduct
+    ? "가격 문의 상품이 포함되어 있습니다. 최종 금액은 상담 후 확정됩니다. 추가 옵션 금액은 예상 금액에 포함됩니다."
+    : "";
+
+  const list = $("#cartList");
+
   if (cart.length === 0) {
-    showToast("먼저 장바구니에 상품을 담아 주세요.");
-    showPage("price");
+    list.innerHTML = `
+      <div class="cart-empty">
+        장바구니가 비어 있습니다.
+      </div>
+    `;
     return;
   }
 
-  const text = buildOrderForm();
+  list.innerHTML = cart.map(item => {
+    const product = getProduct(item.id);
+    if (!product) return "";
+
+    const options = item.options
+      .map(optionId => getOption(product, optionId))
+      .filter(Boolean);
+
+    const optionText = options.length
+      ? options.map(option => option.name).join(", ")
+      : "추가 옵션 없음";
+
+    const unitPrice = getItemUnitPrice(item);
+
+    const priceText = product.price === null
+      ? `기본 가격 문의 / 옵션 ${formatPrice(unitPrice)}`
+      : formatPrice(unitPrice);
+
+    const optionKey = JSON.stringify(item.options);
+
+    return `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${product.name}</strong>
+          <small>${priceText}</small>
+          <div class="cart-item-options">${optionText}</div>
+        </div>
+
+        <div class="quantity">
+          <button
+            data-quantity="${product.id}"
+            data-amount="-1"
+            data-options="${encodeURIComponent(optionKey)}"
+            aria-label="수량 감소"
+          >−</button>
+
+          <span>${item.quantity}</span>
+
+          <button
+            data-quantity="${product.id}"
+            data-amount="1"
+            data-options="${encodeURIComponent(optionKey)}"
+            aria-label="수량 증가"
+          >+</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* =========================================
+   CART DRAWER
+========================================= */
+
+function openCart() {
+  closeProductDetail();
+  updateCart();
+
+  $("#cartOverlay").classList.add("show");
+  syncBodyScroll();
+}
+
+function closeCart() {
+  $("#cartOverlay").classList.remove("show");
+  syncBodyScroll();
+}
+
+function clearCart() {
+  if (cart.length === 0) {
+    showToast("장바구니가 비어 있습니다.");
+    return;
+  }
+
+  if (!confirm("장바구니를 비우시겠습니까?")) return;
+
+  cart = [];
+  saveCart();
+  updateCart();
+
+  showToast("장바구니를 비웠습니다.");
+}
+
+/* =========================================
+   ORDER MESSAGE
+========================================= */
+
+function makeOrderMessage() {
+  const lines = cart.map(item => {
+    const product = getProduct(item.id);
+
+    const options = item.options
+      .map(id => getOption(product, id))
+      .filter(Boolean);
+
+    const optionText = options.length
+      ? options.map(option =>
+          `${option.name}(+${formatPrice(option.price)})`
+        ).join(", ")
+      : "없음";
+
+    const unitPrice = getItemUnitPrice(item);
+
+    const priceText = product.price === null
+      ? `기본 가격 문의 / 옵션 ${formatPrice(unitPrice)}`
+      : formatPrice(unitPrice);
+
+    return [
+      `상품명: ${product.name}`,
+      `수량: ${item.quantity}개`,
+      `추가 옵션: ${optionText}`,
+      `예상 단가: ${priceText}`
+    ].join("\n");
+  });
+
+  const inquiry = cart.some(item => {
+    const product = getProduct(item.id);
+    return product && product.price === null;
+  });
+
+  return [
+    "[ JAEYUN SHOP 주문 문의 ]",
+    "",
+    ...lines,
+    "",
+    `예상 금액: ${formatPrice(getCartTotal())}`,
+    inquiry ? "※ 가격 문의 상품은 상담 후 최종 금액이 확정됩니다." : "",
+    "",
+    "[ 추가 요청 사항 ]",
+    ""
+  ].filter(Boolean).join("\n");
+}
+
+/* =========================================
+   COPY ORDER
+========================================= */
+
+async function copyOrder() {
+  if (cart.length === 0) {
+    showToast("장바구니가 비어 있습니다.");
+    return;
+  }
+
+  const message = makeOrderMessage();
 
   try {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(message);
     } else {
       const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
+
+      textarea.value = message;
       textarea.style.position = "fixed";
-      textarea.style.left = "-9999px";
-      document.body.append(textarea);
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
       textarea.select();
 
       const success = document.execCommand("copy");
       textarea.remove();
 
-      if (!success) throw new Error("복사 실패");
+      if (!success) throw new Error("Copy failed");
     }
 
-    showToast("주문 양식을 복사했어요!");
-  } catch {
-    showToast("복사에 실패했어요. 브라우저 권한을 확인해 주세요.");
+    showToast("주문 양식이 복사되었습니다!");
+  } catch (error) {
+    console.error("Copy error:", error);
+    showToast("복사에 실패했습니다. 다시 시도해 주세요.");
   }
 }
 
-function setupOrderButtons() {
-  $("#copyCartOrder")?.addEventListener("click", event => {
-    event.preventDefault();
-    copyOrderForm();
+/* =========================================
+   CONTACT
+========================================= */
+
+/* =========================================
+   TERMS CONFIRMATION
+========================================= */
+
+function contact() {
+  $("#termsOverlay").classList.add("show");
+  syncBodyScroll();
+}
+
+function closeTerms() {
+  $("#termsOverlay").classList.remove("show");
+  syncBodyScroll();
+}
+
+// 네 - 카카오톡 이동
+$("#termsYes").addEventListener("click", () => {
+  closeTerms();
+
+  window.open(
+    CONFIG.chatUrl,
+    "_blank",
+    "noopener,noreferrer"
+  );
+});
+
+// 아니요 - 이동 차단
+$("#termsNo").addEventListener("click", () => {
+  closeTerms();
+  showToast("이용약관 확인 후 문의해 주세요.");
+});
+
+// 배경 클릭 시 닫기
+$("#termsOverlay").addEventListener("click", event => {
+  if (event.target === $("#termsOverlay")) {
+    closeTerms();
+  }
+});
+
+/* =========================================
+   PRODUCT DETAIL
+========================================= */
+
+function openProductDetail(id) {
+  const product = getProduct(id);
+  if (!product) return;
+
+  selectedProduct = product;
+  detailQuantity = 1;
+  selectedOptions = new Set();
+
+  $("#detailImage").src = product.image;
+  $("#detailImage").alt = product.name;
+
+  $("#detailCategory").textContent = product.category;
+  $("#detailTitle").textContent = product.name;
+  $("#detailDescription").textContent = product.description;
+
+  $("#detailPrice").textContent =
+    product.price === null
+      ? "가격 문의"
+      : formatPrice(product.price);
+
+  renderDetailOptions();
+  updateDetailTotal();
+
+  $("#detailOverlay").classList.add("show");
+  syncBodyScroll();
+}
+
+function closeProductDetail() {
+  $("#detailOverlay").classList.remove("show");
+  syncBodyScroll();
+}
+
+/* =========================================
+   DETAIL OPTIONS
+========================================= */
+
+function renderDetailOptions() {
+  const container = $("#detailOptions");
+  const options = selectedProduct.options || [];
+
+  if (!options.length) {
+    container.innerHTML = `
+      <div class="option-empty">
+        선택 가능한 추가 옵션이 없습니다.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="option-list">
+      ${options.map(option => `
+        <label class="option-item" data-option-item="${option.id}">
+          <div class="option-info">
+            <strong>${option.name}</strong>
+            <small>${option.description || ""}</small>
+          </div>
+
+          <span class="option-price">
+            +${formatPrice(option.price)}
+          </span>
+
+          <input type="checkbox" data-option="${option.id}">
+        </label>
+      `).join("")}
+    </div>
+  `;
+
+  container.querySelectorAll("[data-option]").forEach(input => {
+    input.addEventListener("change", () => {
+      const id = input.dataset.option;
+
+      if (input.checked) {
+        selectedOptions.add(id);
+      } else {
+        selectedOptions.delete(id);
+      }
+
+      input.closest(".option-item")
+        .classList.toggle("selected", input.checked);
+
+      updateDetailTotal();
+    });
   });
 }
 
-/* 9. 공지 모달 */
+/* =========================================
+   DETAIL PRICE
+========================================= */
 
-function setupNotice() {
-  const modal = $("#noticeModal");
-  if (!modal) return;
+function getSelectedExtraPrice() {
+  if (!selectedProduct) return 0;
 
-  const until = Number(safeStorageGet(NOTICE_KEY) || 0);
-  modal.hidden = Date.now() < until;
+  return (selectedProduct.options || [])
+    .filter(option => selectedOptions.has(option.id))
+    .reduce((sum, option) => sum + option.price, 0);
+}
 
-  $$("[data-close='noticeModal']").forEach(button => {
-    button.addEventListener("click", () => {
-      modal.hidden = true;
+function updateDetailTotal() {
+  if (!selectedProduct) return;
+
+  const extraPrice = getSelectedExtraPrice();
+  const basePrice = selectedProduct.price;
+
+  const total = (
+    (basePrice || 0) + extraPrice
+  ) * detailQuantity;
+
+  $("#detailQuantity").textContent = detailQuantity;
+
+  $("#detailTotal").textContent =
+    basePrice === null
+      ? `옵션 ${formatPrice(total)} + 기본 가격 문의`
+      : formatPrice(total);
+
+  $("#detailPriceNotice").textContent =
+    basePrice === null
+      ? "기본 상품 가격은 상담 후 확정됩니다. 추가 옵션 비용은 별도 합산됩니다."
+      : "선택한 추가 옵션의 가격이 자동으로 합산됩니다.";
+}
+
+/* =========================================
+   FLOATING NAVIGATION
+========================================= */
+
+$("#floatingToggle").addEventListener("click", () => {
+  const nav = $("#floatingNav");
+  const arrow = $("#floatingArrow");
+  const toggle = $("#floatingToggle");
+
+  const collapsed = nav.classList.toggle("collapsed");
+
+  arrow.textContent = collapsed ? "‹" : "›";
+  toggle.setAttribute("aria-expanded", String(!collapsed));
+  toggle.setAttribute(
+    "aria-label",
+    collapsed ? "메뉴 펼치기" : "메뉴 접기"
+  );
+});
+
+document.querySelectorAll(".floating-item[data-target]")
+  .forEach(item => {
+    item.addEventListener("click", () => {
+      goTo(item.dataset.target);
     });
   });
 
-  $("#hideNotice24")?.addEventListener("click", () => {
-    safeStorageSet(
-      NOTICE_KEY,
-      String(Date.now() + 24 * 60 * 60 * 1000)
+/* =========================================
+   EVENT LISTENERS
+========================================= */
+
+// 상품 상세 열기
+$("#productList").addEventListener("click", event => {
+  const button = event.target.closest("[data-detail]");
+  if (!button) return;
+
+  openProductDetail(Number(button.dataset.detail));
+});
+
+// 장바구니 수량 변경
+$("#cartList").addEventListener("click", event => {
+  const button = event.target.closest("[data-quantity]");
+  if (!button) return;
+
+  const options = JSON.parse(
+    decodeURIComponent(button.dataset.options)
+  );
+
+  changeQuantity(
+    Number(button.dataset.quantity),
+    Number(button.dataset.amount),
+    JSON.stringify(options)
+  );
+});
+
+// 카테고리 카드
+document.querySelectorAll(".category-card").forEach(card => {
+  card.addEventListener("click", () => {
+    selectCategory(card.dataset.category);
+  });
+});
+
+// 카테고리 탭
+$("#productTabs").addEventListener("click", event => {
+  const tab = event.target.closest(".tab");
+  if (!tab) return;
+
+  currentCategory = tab.dataset.category;
+
+  document.querySelectorAll(".tab").forEach(item => {
+    item.classList.toggle(
+      "active",
+      item.dataset.category === currentCategory
     );
-
-    modal.hidden = true;
   });
 
-  modal.addEventListener("click", event => {
-    if (event.target === modal) modal.hidden = true;
-  });
-}
-
-/* 10. 규칙 확인 후 오픈채팅 이동 */
-
-function setupChatLinks() {
-  const popup = $("#jyRuleCheck");
-  const yesButton = $("#jyRuleYes");
-  const noButton = $("#jyRuleNo");
-
-  if (!popup || !yesButton || !noButton) {
-    console.warn("규칙 확인 팝업 요소를 찾을 수 없습니다.");
-    return;
-  }
-
-  // 페이지 안의 모든 카카오 오픈채팅 링크 감지
-  document.addEventListener("click", event => {
-    const target = event.target;
-
-    if (!(target instanceof Element)) return;
-
-    const link = target.closest('a[href*="open.kakao.com"]');
-    if (!link) return;
-
-    event.preventDefault();
-
-    popup.hidden = false;
-    document.body.style.overflow = "hidden";
-    yesButton.focus();
-  });
-
-  // 규칙을 읽었다고 확인한 경우
-  yesButton.addEventListener("click", () => {
-    popup.hidden = true;
-    document.body.style.overflow = "";
-
-    const chatWindow = window.open(
-      CHAT_URL,
-      "_blank",
-      "noopener,noreferrer"
+  document.querySelectorAll(".category-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.category === currentCategory
     );
-
-    if (!chatWindow) {
-      showToast("새 창이 차단되었어요. 팝업 허용 후 다시 시도해 주세요.");
-    }
   });
 
-  // 아직 읽지 않은 경우 규칙 페이지로 이동
-  noButton.addEventListener("click", () => {
-    popup.hidden = true;
-    document.body.style.overflow = "";
+  renderProducts();
+});
 
-    showPage("rules");
-  });
+// 상품 검색
+$("#productSearch").addEventListener("input", () => {
+  const hasValue = $("#productSearch").value.length > 0;
 
-  // 팝업 바깥을 누르면 닫기
-  popup.addEventListener("click", event => {
-    if (event.target === popup) {
-      popup.hidden = true;
-      document.body.style.overflow = "";
-    }
-  });
+  $(".search-box").classList.toggle("has-value", hasValue);
+  renderProducts();
+});
 
-  // ESC 키로 닫기
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !popup.hidden) {
-      popup.hidden = true;
-      document.body.style.overflow = "";
-    }
+// 검색어 초기화
+$("#clearSearch").addEventListener("click", () => {
+  $("#productSearch").value = "";
+  $(".search-box").classList.remove("has-value");
+  renderProducts();
+});
+
+// 장바구니
+$("#cartOpen").addEventListener("click", openCart);
+$("#navCart").addEventListener("click", openCart);
+$("#cartClose").addEventListener("click", closeCart);
+$("#clearCart").addEventListener("click", clearCart);
+$("#copyOrder").addEventListener("click", copyOrder);
+
+// 장바구니 외부 클릭
+$("#cartOverlay").addEventListener("click", event => {
+  if (event.target === $("#cartOverlay")) {
+    closeCart();
+  }
+});
+
+// 상품 상세 닫기
+$("#detailClose").addEventListener("click", closeProductDetail);
+
+$("#detailOverlay").addEventListener("click", event => {
+  if (event.target === $("#detailOverlay")) {
+    closeProductDetail();
+  }
+});
+
+// 상품 상세 수량
+$("#detailMinus").addEventListener("click", () => {
+  if (detailQuantity > 1) {
+    detailQuantity--;
+    updateDetailTotal();
+  }
+});
+
+$("#detailPlus").addEventListener("click", () => {
+  if (detailQuantity < 999) {
+    detailQuantity++;
+    updateDetailTotal();
+  }
+});
+
+// 상세 화면에서 장바구니 담기
+$("#detailAddCart").addEventListener("click", () => {
+  if (!selectedProduct) return;
+
+  addCart(
+    selectedProduct.id,
+    detailQuantity,
+    [...selectedOptions]
+  );
+
+  closeProductDetail();
+});
+
+// 문의
+$("#navContact").addEventListener("click", contact);
+$("#promoContact").addEventListener("click", contact);
+$("#cartContact").addEventListener("click", contact);
+
+// 메인 버튼
+$("#heroButton").addEventListener("click", () => {
+  goTo("products");
+});
+
+// 서비스 화면에서 홈으로
+$("#serviceBack").addEventListener("click", () => {
+  goTo("home");
+});
+
+// 이용안내 화면에서 홈으로
+$("#guideBack").addEventListener("click", () => {
+  goTo("home");
+});
+
+// 로고 클릭
+$("#homeLogo").addEventListener("click", event => {
+  event.preventDefault();
+  goTo("home");
+});
+
+// ESC 키로 모든 모달 닫기
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeCart();
+    closeProductDetail();
+    closeTerms();
+  }
+});
+
+/* =========================================
+   LIVE ACTIVITY SLIDER
+========================================= */
+
+// 0 = 작업중 / 1 = 자리비움 / 2 = 오프라인
+// 실제 운영 상태에 맞춰 숫자를 변경하면 됨.
+const ACTIVITY_STATUS = 0;
+
+let activityIndex = ACTIVITY_STATUS;
+
+const activitySlider = $("#activitySlider");
+const activityTrack = $("#activityTrack");
+const activitySlides = document.querySelectorAll(".activity-slide");
+const activityDots = document.querySelectorAll(".activity-dot");
+
+const activityStatusData = [
+  { emoji: "🟢", label: "작업중" },
+  { emoji: "🟠", label: "자리비움" },
+  { emoji: "⚫", label: "오프라인" }
+];
+
+function showActivitySlide(index) {
+  const total = activitySlides.length;
+  if (!total) return;
+
+  activityIndex = (index + total) % total;
+
+  activityTrack.style.transform =
+    `translateX(-${activityIndex * 100}%)`;
+
+  activityDots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === activityIndex);
   });
 }
 
-/* 11. 시작 */
+function updateActivityStatus() {
+  const status = activityStatusData[ACTIVITY_STATUS] ||
+    activityStatusData[0];
 
-function initShop() {
-  renderProductList();
-  renderHomeProducts();
-  renderCart();
-
-  setupSearchAndFilters();
-  setupNavigation();
-  setupCartControls();
-  setupOrderButtons();
-  setupNotice();
-  setupChatLinks();
-
-  console.log("JAEYUN SHOP: 모든 기능 초기화 완료");
+  $("#activityMainStatus").textContent = status.emoji;
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initShop);
-} else {
-  initShop();
-}
+// 이전 / 다음
+$("#activityPrev").addEventListener("click", () => {
+  showActivitySlide(activityIndex - 1);
+});
 
-/* ==========================================
-   JAEYUN SHOP - GLOBAL BGM SYSTEM
-   모든 페이지에서 메인 BGM 유지
-========================================== */
+$("#activityNext").addEventListener("click", () => {
+  showActivitySlide(activityIndex + 1);
+});
 
-(() => {
-  const mainBgm = document.getElementById("mainBgm");
-  const priceBgm = document.getElementById("priceBgm");
-
-  const volume = document.getElementById("bgmVolume");
-  const volumeText = document.getElementById("bgmVolumeText");
-
-  const toggle = document.getElementById("bgmToggle");
-  const toggleIcon = document.getElementById("bgmToggleIcon");
-  const toggleText = document.getElementById("bgmToggleText");
-  const trackName = document.getElementById("bgmTrackName");
-
-  // 필수 요소 확인
-  if (
-    !mainBgm ||
-    !volume ||
-    !volumeText ||
-    !toggle ||
-    !toggleIcon ||
-    !toggleText ||
-    !trackName
-  ) {
-    console.error("JAEYUN SHOP BGM 요소를 찾을 수 없습니다.");
-    return;
-  }
-
-  /* 기본 설정 */
-  const DEFAULT_VOLUME = 10;
-
-  let enabled = true;
-  let unlocked = false;
-
-  mainBgm.loop = true;
-  mainBgm.muted = false;
-  mainBgm.volume = DEFAULT_VOLUME / 100;
-
-  // 가격표 전용 음악은 사용하지 않음
-  if (priceBgm) {
-    priceBgm.pause();
-    priceBgm.volume = 0;
-  }
-
-  /* ======================================
-     볼륨 조절
-  ====================================== */
-
-  volume.min = 1;
-  volume.max = 100;
-  volume.step = 1;
-  volume.value = DEFAULT_VOLUME;
-
-  function updateVolume() {
-    const value = Number(volume.value);
-
-    mainBgm.volume = value / 100;
-    volumeText.textContent = value + "%";
-  }
-
-  volume.addEventListener("input", updateVolume);
-  volume.addEventListener("change", updateVolume);
-
-  /* ======================================
-     버튼 표시
-  ====================================== */
-
-  function updateButton() {
-    toggleIcon.textContent = enabled ? "♫" : "♪";
-    toggleText.textContent = enabled ? "음악 끄기" : "음악 켜기";
-  }
-
-  /* ======================================
-     메인 BGM 재생
-  ====================================== */
-
-  async function playMainBgm() {
-    if (!enabled) return;
-
-    updateVolume();
-
-    // 이미 재생 중이면 처음부터 다시 시작하지 않음
-    if (!mainBgm.paused) return;
-
-    try {
-      await mainBgm.play();
-      trackName.textContent = "MAIN THEME";
-    } catch (error) {
-      console.log("BGM 자동 재생이 차단되었습니다. 사용자 입력을 기다립니다.");
-      trackName.textContent = "MAIN THEME";
-    }
-  }
-
-  /* ======================================
-     첫 사용자 상호작용
-  ====================================== */
-
-  function unlockAudio() {
-    if (unlocked) return;
-
-    unlocked = true;
-
-    if (enabled) {
-      playMainBgm();
-    }
-  }
-
-  document.addEventListener("pointerdown", unlockAudio);
-  document.addEventListener("keydown", unlockAudio);
-
-  /* ======================================
-     음악 켜기 / 끄기
-  ====================================== */
-
-  toggle.addEventListener("click", async () => {
-    unlocked = true;
-
-    if (enabled) {
-      enabled = false;
-
-      mainBgm.pause();
-
-      if (priceBgm) {
-        priceBgm.pause();
-      }
-
-      trackName.textContent = "MUSIC OFF";
-    } else {
-      enabled = true;
-
-      await playMainBgm();
-    }
-
-    updateButton();
+// 페이지 표시 점
+activityDots.forEach(dot => {
+  dot.addEventListener("click", () => {
+    showActivitySlide(Number(dot.dataset.slide));
   });
+});
 
-  /* ======================================
-     페이지 이동과 관계없이 음악 유지
-  ====================================== */
+// 모바일 좌우 스와이프
+let activityTouchStart = 0;
+let activityTouchEnd = 0;
 
-  // 페이지별 음악 전환 기능 없음
-  // 메인, 가격표, 장바구니, 주문 안내, 규칙
-  // 모든 화면에서 동일한 mainBgm을 사용함.
+activitySlider.addEventListener("touchstart", event => {
+  activityTouchStart = event.changedTouches[0].clientX;
+}, { passive: true });
 
-  /* ======================================
-     초기화
-  ====================================== */
+activitySlider.addEventListener("touchend", event => {
+  activityTouchEnd = event.changedTouches[0].clientX;
 
-  updateVolume();
-  updateButton();
+  const distance = activityTouchEnd - activityTouchStart;
 
-  trackName.textContent = "MAIN THEME";
+  if (Math.abs(distance) < 45) return;
 
-  // 사이트 진입 시 자동 재생 시도
-  playMainBgm();
+  if (distance < 0) {
+    showActivitySlide(activityIndex + 1);
+  } else {
+    showActivitySlide(activityIndex - 1);
+  }
+}, { passive: true });
 
-  console.log("JAEYUN SHOP GLOBAL BGM READY");
-})();
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+cart = loadCart();
+
+renderProducts();
+updateCart();
+updateActivityStatus();
+showActivitySlide(ACTIVITY_STATUS);
+
+console.log("JAEYUN SHOP initialized successfully.");

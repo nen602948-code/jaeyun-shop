@@ -1,4097 +1,517 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3fa">
-  <meta name="description" content="재윤샵 - 리부트, 경험치, 미네랄 전문 게임 서비스">
-  <title>재윤샵 | JAEYUN SHOP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="JAEYUN SHOP - Premium Game Service">
+  <title>JAEYUN SHOP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
-  
-  <style>
-/* 재윤샵 규칙 확인 팝업 강제 스타일 */
-#jyRuleCheck[hidden] {
-  display: none !important;
-}
-
-#jyRuleCheck {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 9999999 !important;
-
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  width: 100vw !important;
-  height: 100dvh !important;
-  padding: 20px !important;
-  box-sizing: border-box !important;
-
-  background: rgba(35, 45, 60, .55) !important;
-  backdrop-filter: blur(9px) !important;
-  -webkit-backdrop-filter: blur(9px) !important;
-}
-
-#jyRuleCheck .jy-rule-check-card {
-  display: block !important;
-  position: relative !important;
-
-  width: 100% !important;
-  max-width: 360px !important;
-  margin: auto !important;
-  padding: 30px 23px 24px !important;
-  box-sizing: border-box !important;
-
-  border: 1px solid #e1eaf3 !important;
-  border-radius: 25px !important;
-
-  background: linear-gradient(
-    145deg,
-    #ffffff,
-    #f1f8fc 65%,
-    #fbedf4
-  ) !important;
-
-  box-shadow: 0 25px 70px rgba(48, 76, 110, .22) !important;
-  text-align: center !important;
-}
-
-#jyRuleCheck .jy-rule-check-label {
-  display: block !important;
-  color: #83bfd4 !important;
-  font-size: 10px !important;
-  font-weight: 900 !important;
-  letter-spacing: 1.5px !important;
-}
-
-#jyRuleCheck h2 {
-  margin: 17px 0 10px !important;
-  color: #52677e !important;
-  font-size: 25px !important;
-  font-weight: 900 !important;
-}
-
-#jyRuleCheck p {
-  margin: 0 0 23px !important;
-  color: #91a4b5 !important;
-  font-size: 14px !important;
-  line-height: 1.8 !important;
-}
-
-#jyRuleCheck p strong {
-  color: #d995b7 !important;
-}
-
-#jyRuleCheck button {
-  display: block !important;
-  width: 100% !important;
-  min-height: 47px !important;
-  padding: 12px !important;
-  border: 0 !important;
-  border-radius: 14px !important;
-  font-size: 13px !important;
-  font-weight: 800 !important;
-  cursor: pointer !important;
-}
-
-#jyRuleYes {
-  color: white !important;
-  background: linear-gradient(110deg, #91cce3, #c2b5e8) !important;
-}
-
-#jyRuleNo {
-  margin-top: 10px !important;
-  color: #8297a9 !important;
-  background: #edf3f8 !important;
-}
-
-/* 상단 헤더 잘림 방지 */
-.app {
-  padding-top: 10px !important;
-}
-
-.header {
-  top: 10px !important;
-  min-height: 76px !important;
-  height: 76px !important;
-  border-radius: 14px !important;
-  overflow: visible !important;
-}
-
-/* 장바구니 숫자 표시 잘림 방지 */
-.header,
-.header-actions,
-.icon-btn {
-  overflow: visible !important;
-}
-
-/* ==========================================
-   MAGIC ACADEMY - ALL PRODUCT TEXT REDESIGN
-   모든 가격표 상품 글자 색상 통일
-========================================== */
-
-/* 상품 카드 내부 배경 */
-#pricePage .product-card .product-info {
-  background:
-    radial-gradient(circle at 100% 0%, #a879ff18, transparent 55%),
-    linear-gradient(160deg, #302044, #1b122c) !important;
-}
-
-/* 상품 카테고리 */
-#pricePage .product-card .product-category {
-  display: inline-block;
-  color: #e6c8ff !important;
-  background: linear-gradient(135deg, #493064, #342148) !important;
-  border: 1px solid #a982ce !important;
-  border-radius: 7px !important;
-  font-size: 9px !important;
-  font-weight: 850 !important;
-  box-shadow: 0 0 10px #a879ff18;
-}
-
-/* 상품 이름 - 밝은 아이보리 */
-#pricePage .product-card .product-info h3,
-#pricePage .product-card .product-info h3 *,
-#pricePage .product-card .product-name {
-  color: #fff0dc !important;
-  font-size: 14px !important;
-  font-weight: 950 !important;
-  line-height: 1.5 !important;
-  letter-spacing: -.4px !important;
-  text-shadow: 0 1px 10px #d8b5ff22 !important;
-}
-
-/* 상품 설명 - 은은한 연보라 */
-#pricePage .product-card .product-description,
-#pricePage .product-card .product-description * {
-  color: #c5b1df !important;
-  font-size: 10px !important;
-  font-weight: 500 !important;
-  line-height: 1.7 !important;
-}
-
-/* 상품 가격 - 금빛 강조 */
-#pricePage .product-card .product-price {
-  margin-top: 8px !important;
-  margin-bottom: 13px !important;
-
-  color: #f5d58e !important;
-  font-size: 19px !important;
-  font-weight: 950 !important;
-  letter-spacing: -.5px !important;
-
-  text-shadow:
-    0 0 8px #f5d58e44,
-    0 0 18px #f5d58e22 !important;
-}
-
-/* 가격 단위 - 밝은 금빛 */
-#pricePage .product-card .product-price small {
-  color: #e9d2a7 !important;
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  text-shadow: none !important;
-}
-
-/* 상품 정보 영역의 모든 기본 검정 글자 방지 */
-#pricePage .product-card .product-info,
-#pricePage .product-card .product-info p,
-#pricePage .product-card .product-info span,
-#pricePage .product-card .product-info strong {
-  color: #e8d9f5 !important;
-}
-
-/* 위에서 지정한 상품명과 가격 색상은 다시 강조 */
-#pricePage .product-card .product-info h3 {
-  color: #fff0dc !important;
-}
-
-#pricePage .product-card .product-price,
-#pricePage .product-card .product-price strong {
-  color: #f5d58e !important;
-}
-
-#pricePage .product-card .product-price small {
-  color: #e9d2a7 !important;
-}
-
-/* 상품 카드 구분감 */
-#pricePage .product-card {
-  border: 1px solid #8e69b7 !important;
-  background: #21152f !important;
-  box-shadow: 0 7px 22px #08051035 !important;
-}
-
-#pricePage .product-card:hover {
-  border-color: #d0a8fa !important;
-  box-shadow:
-    0 0 18px #a879ff35,
-    0 9px 25px #08051045 !important;
-}
-
-/* 장바구니 담기 버튼 글자 */
-#pricePage .product-card .add-cart-btn {
-  color: #fff0dc !important;
-  font-weight: 900 !important;
-  letter-spacing: .1px;
-}
-
-</style>
+  <script src="script.js" defer></script>
 </head>
 <body>
-<div class="app">
-  <header class="header">
-    <a href="#" class="brand" data-page="home">
-      <span class="brand-logo">J</span>
-      <span class="brand-copy">
-        <strong>JAEYUN SHOP</strong>
-        <small>GAME SERVICE CENTER</small>
-      </span>
-    </a>
 
-    <div class="header-actions">
-      <button class="icon-btn" id="cartOpen" aria-label="장바구니">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6"/>
-          <circle cx="10" cy="20" r="1"/>
-          <circle cx="18" cy="20" r="1"/>
-        </svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-      <a class="header-chat" href="https://open.kakao.com/o/s6kZv0Ni"
-         target="_blank" rel="noopener noreferrer">오픈채팅</a>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#home" class="logo" id="homeLogo">JAEYUN<span>.</span></a>
+
+      <div class="header-actions">
+        <span class="online-status"><i></i> ONLINE</span>
+        <button class="icon-button cart-trigger" id="cartOpen" aria-label="장바구니 열기">
+          <span>🛒</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- 홈 -->
-    <section class="page active" id="homePage">
-      <section class="hero">
-        <div class="eyebrow"><span class="live-dot"></span> GAME SERVICE CENTER</div>
-        <h1>게임은 즐기고,<br>작업은 <span>재윤샵</span>에게.</h1>
-        <p>원하는 서비스를 선택하고<br>간편하게 주문을 진행하세요.</p>
-        <button class="primary-btn" data-page="price">서비스 둘러보기 ↗</button>
+  <main class="container">
 
-        <div class="hero-art">
-          <img src="이유선.jpg" alt="재윤샵 메인 배너">
-          <div class="hero-art-fallback">
-            <small>GAME SERVICE CENTER</small>
-            <strong>JAEYUN SHOP</strong>
-            <span>REBOOT · EXP · MINERAL</span>
-          </div>
+    <!-- HOME PAGE -->
+    <div id="homePage">
+
+      <section class="hero" id="home">
+        <div class="hero-image"></div>
+        <div class="hero-content">
+          <span class="hero-eyebrow">PREMIUM GAME SERVICE</span>
+          <h1>YOUR GAME.<br><span>OUR SERVICE.</span></h1>
+          <p>게임은 즐기고, 작업은 재윤샵에게.<br>더욱 편리하고 간편한 게임 서비스.</p>
+          <button class="button button-white" id="heroButton">
+            서비스 둘러보기 <span>↗</span>
+          </button>
+        </div>
+        <div class="hero-bottom">
+          <span>JAEYUN SHOP</span>
+          <span>01 / PREMIUM SERVICE</span>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="services">
         <div class="section-heading">
-          <div>
-            <span class="eyebrow">OUR SERVICES</span>
-            <h2>어떤 서비스가 필요하세요?</h2>
-          </div>
-          <button class="text-btn" data-page="price">가격표 보기 ↗</button>
+          <div class="eyebrow">OUR SERVICES</div>
+          <h2>어떤 서비스가 필요하세요?</h2>
+          <p>원하는 카테고리를 선택해 보세요.</p>
         </div>
 
         <div class="category-grid">
-          <button class="category-card" data-category="reboot">
-            <span class="category-icon">⚡</span>
-            <strong>리부트 대리</strong>
-            <small>레벨업 서비스</small>
+
+          <button class="category-card" data-category="리부트">
+            <div class="category-icon">
+              <img src="리부트.png" alt="리부트">
+            </div>
+            <div class="category-info">
+              <strong>리부트</strong>
+              <span>리부트 서비스</span>
+            </div>
+            <span class="category-arrow">↗</span>
           </button>
-          <button class="category-card" data-category="exp">
-            <span class="category-icon">✦</span>
-            <strong>경험치 대리</strong>
-            <small>경험치 작업</small>
+
+          <button class="category-card" data-category="경험치">
+            <div class="category-icon">
+              <img src="경험치.png" alt="경험치">
+            </div>
+            <div class="category-info">
+              <strong>경험치</strong>
+              <span>경험치 작업</span>
+            </div>
+            <span class="category-arrow">↗</span>
           </button>
-          <button class="category-card" data-category="mineral">
-            <span class="category-icon">◆</span>
-            <strong>미네랄</strong>
-            <small>미네랄 서비스</small>
+
+          <button class="category-card" data-category="미네랄">
+            <div class="category-icon">
+              <img src="미네랄.png" alt="미네랄">
+            </div>
+            <div class="category-info">
+              <strong>미네랄</strong>
+              <span>미네랄 거래</span>
+            </div>
+            <span class="category-arrow">↗</span>
           </button>
-          <button class="category-card" data-category="clan">
-            <span class="category-icon">♢</span>
-            <strong>클랜 미네랄</strong>
-            <small>클랜 미네랄 작업</small>
+
+          <button class="category-card" data-category="클랜 미네랄">
+            <div class="category-icon">
+              <img src="클미.png" alt="클랜 미네랄">
+            </div>
+            <div class="category-info">
+              <strong>클랜 미네랄</strong>
+              <span>클랜 미네랄 작업</span>
+            </div>
+            <span class="category-arrow">↗</span>
           </button>
+
+          <button class="category-card" data-category="마법고">
+            <div class="category-icon">
+              <img src="마법고아이콘.png" alt="마법고">
+            </div>
+            <div class="category-info">
+              <strong>마법고</strong>
+              <span>마법고 서비스</span>
+            </div>
+            <span class="category-arrow">↗</span>
+          </button>
+
         </div>
       </section>
 
-      <section class="promo-card">
-        <span class="eyebrow">CLEAN SERVICE</span>
-        <h2>핵 미작이 아닌<br>깨끗한 클랜 미네랄!</h2>
-        <p>서비스 문의 및 주문은 오픈채팅으로.</p>
-        <a class="dark-btn" href="https://open.kakao.com/o/s6kZv0Ni"
-           target="_blank" rel="noopener noreferrer">문의하러 가기 ↗</a>
-        <span class="promo-mark">J.</span>
+      <section class="promo-section">
+        <div class="promo-card">
+          <div class="promo-image"></div>
+          <div class="promo-content">
+            <span class="promo-label">JAEYUN SHOP SPECIAL</span>
+            <h3>원하는 상품이 없으신가요?</h3>
+            <p>찾으시는 상품이 없다면<br>언제든 편하게 문의해 주세요.</p>
+            <button class="promo-button" id="promoContact">문의하기 ↗</button>
+          </div>
+          <span class="promo-decoration">J.</span>
+        </div>
       </section>
 
-      <section class="section">
+      <!-- ACTIVITY -->
+      <section class="section activity-section" id="activity">
         <div class="section-heading">
-          <div>
-            <span class="eyebrow">POPULAR</span>
-            <h2>인기 서비스</h2>
-          </div>
-          <button class="text-btn" data-page="price">더 보기 ↗</button>
+          <div class="eyebrow">JAEYUN SHOP LIVE</div>
+          <h2>재윤샵 실시간 활동 현황</h2>
+          <p>재윤샵의 현재 활동 상태와 운영 상황을 확인해 보세요.</p>
         </div>
-        <div id="homeProducts" class="product-grid"></div>
+
+        <div class="activity-intro">
+          <div class="activity-profile">
+            <div class="activity-avatar">J</div>
+            <div class="activity-profile-info">
+              <span>PREMIUM GAME SERVICE</span>
+              <h3>재윤샵 <span id="activityMainStatus">🟢</span></h3>
+              <p>경험치 랭커 3명이 함께 운영하는 종합 대리 서비스샵</p>
+            </div>
+          </div>
+
+          <div class="activity-live">
+            <span class="live-dot"></span>
+            LIVE ACTIVITY
+          </div>
+        </div>
+
+        <div class="activity-slider" id="activitySlider">
+          <div class="activity-track" id="activityTrack">
+
+            <article class="activity-slide activity-working">
+              <div class="activity-slide-top">
+                <span class="activity-number">CURRENT STATUS</span>
+                <span class="activity-symbol">🟢</span>
+              </div>
+              <div class="activity-slide-content">
+                <span class="activity-kicker">WORKING</span>
+                <h3>작업 진행 중</h3>
+                <p>현재 재윤샵에서 작업을 진행하고 있습니다. 문의 및 작업 관련 상담이 가능한 상태입니다.</p>
+              </div>
+              <div class="activity-state-label">
+                <span class="state-indicator"></span>
+                WORKING
+              </div>
+            </article>
+
+            <article class="activity-slide activity-away">
+              <div class="activity-slide-top">
+                <span class="activity-number">CURRENT STATUS</span>
+                <span class="activity-symbol">🟠</span>
+              </div>
+              <div class="activity-slide-content">
+                <span class="activity-kicker">TEMPORARILY AWAY</span>
+                <h3>잠시 자리비움</h3>
+                <p>현재 잠시 자리를 비운 상태입니다. 답변이 평소보다 늦어질 수 있으니 양해 부탁드립니다.</p>
+              </div>
+              <div class="activity-state-label">
+                <span class="state-indicator"></span>
+                AWAY
+              </div>
+            </article>
+
+            <article class="activity-slide activity-offline">
+              <div class="activity-slide-top">
+                <span class="activity-number">CURRENT STATUS</span>
+                <span class="activity-symbol">⚫</span>
+              </div>
+              <div class="activity-slide-content">
+                <span class="activity-kicker">CURRENTLY OFFLINE</span>
+                <h3>현재 오프라인</h3>
+                <p>현재 작업 및 상담을 종료한 상태입니다. 오픈 후 문의를 순차적으로 확인하겠습니다.</p>
+              </div>
+              <div class="activity-state-label">
+                <span class="state-indicator"></span>
+                OFFLINE
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="activity-controls">
+          <button class="activity-arrow" id="activityPrev" aria-label="이전 상태">‹</button>
+          <div class="activity-pagination" id="activityPagination">
+            <button class="activity-dot active" data-slide="0" aria-label="작업중"></button>
+            <button class="activity-dot" data-slide="1" aria-label="자리비움"></button>
+            <button class="activity-dot" data-slide="2" aria-label="오프라인"></button>
+          </div>
+          <button class="activity-arrow" id="activityNext" aria-label="다음 상태">›</button>
+        </div>
+
+        <!-- 기존 활동 상태 안내 박스는 제거 -->
+
+        <div class="activity-footer">
+          <span>JAEYUN SHOP</span>
+          <span>YOUR GAME. OUR SERVICE.</span>
+        </div>
       </section>
-    </section>
 
-    <!-- 가격표 -->
-    <section class="page" id="pricePage">
-      <div class="page-heading">
-        <span class="eyebrow">SERVICE MENU</span>
-        <h1>서비스 가격표</h1>
-        <p>원하는 카테고리를 선택해 상품을 확인하세요.</p>
-      </div>
+      <footer class="footer">
+        <div class="footer-logo">JAEYUN SHOP<span>.</span></div>
+        <p>PREMIUM GAME SERVICE</p>
+        <div class="footer-line"></div>
+        <small>© 2026 JAEYUN SHOP. All rights reserved.</small>
+      </footer>
 
-      
-<!-- MAGIC ACADEMY VIDEO BANNER -->
-
-<div class="magic-video-banner">
-  <video
-    class="magic-banner-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    webkit-playsinline
-    preload="auto"
-    disablepictureinpicture
-    controlslist="nodownload nofullscreen noremoteplayback"
-  >
-    <source src="[좀비고] 9주년 「 마법고 」 PVㅣ Purple Moon.mp4" type="video/mp4">
-  </video>
-</div>
-
-
-<div class="filter-row">
-  <button class="filter-chip selected" data-filter="reboot">리부트</button>
-  <button class="filter-chip" data-filter="exp">경험치</button>
-  <button class="filter-chip" data-filter="mineral">미네랄</button>
-  <button class="filter-chip" data-filter="clan">클랜 미네랄</button>
-  <button class="filter-chip magicgo-chip" data-filter="magicgo">
-    ✧ 마법고
-  </button>
-</div>
-      <div id="productList" class="product-grid"></div>
-      <div id="emptyState" class="empty-state" hidden>
-        <span>⌕</span>
-        <strong>검색 결과가 없어요.</strong>
-        <p>다른 검색어를 입력해 주세요.</p>
-      </div>
-
-      <!-- 클랜 재고 위젯은 이 위치로 자동 이동 -->
-      <div class="notice-inline">
-        <strong>ⓘ 주문 전 확인해 주세요</strong>
-        <p>상품을 장바구니에 담은 뒤 장바구니에서 주문 양식을 복사하고 오픈채팅으로 이동하세요.</p>
-      </div>
-    </section>
-
-    <!-- 장바구니 -->
-    <section class="page" id="cartPage">
-      <div class="page-heading">
-        <span class="eyebrow">YOUR SELECTION</span>
-        <h1>장바구니</h1>
-        <p>선택한 상품을 확인하고 주문을 진행하세요.</p>
-      </div>
-
-      <div id="cartItems" class="cart-items"></div>
-
-      <div id="cartEmpty" class="empty-state">
-        <span>🛒</span>
-        <strong>장바구니가 비어 있어요.</strong>
-        <p>마음에 드는 서비스를 담아 보세요.</p>
-        <button class="primary-btn" data-page="price">상품 둘러보기</button>
-      </div>
-
-      <div id="cartSummary" class="summary-card" hidden>
-        <div class="summary-line">
-          <span>상품 개수</span><strong id="summaryCount">0개</strong>
-        </div>
-        <div class="summary-line">
-          <span>예상 금액</span><strong id="cartTotalPrice">0원</strong>
-        </div>
-        <p class="summary-caption">문의 상품 및 추가 작업 비용은 별도 안내될 수 있습니다.</p>
-        <button class="primary-btn full-btn" id="copyCartOrder">주문 양식 복사</button>
-        <a class="dark-btn full-btn" href="https://open.kakao.com/o/s6kZv0Ni"
-           target="_blank" rel="noopener noreferrer">오픈채팅으로 이동 ↗</a>
-        <button class="clear-cart-btn" id="clearCart">장바구니 비우기</button>
-      </div>
-    </section>
-
-    <!-- 주문 안내 -->
-    <section class="page" id="orderPage">
-      <div class="page-heading">
-        <span class="eyebrow">HOW TO ORDER</span>
-        <h1>간편 주문 안내</h1>
-        <p>로그인 없이 주문 양식을 복사하고 오픈채팅으로 이동하세요.</p>
-      </div>
-
-      <div class="steps">
-        <div class="step-card">
-          <span>01</span>
-          <div><strong>상품 선택</strong><p>가격표에서 원하는 상품을 고르세요.</p></div>
-        </div>
-        <div class="step-card">
-          <span>02</span>
-          <div><strong>장바구니 담기</strong><p>주문할 상품을 장바구니에 담으세요.</p></div>
-        </div>
-        <div class="step-card">
-          <span>03</span>
-          <div><strong>주문 양식 복사</strong><p>장바구니에서 주문 양식을 복사하세요.</p></div>
-        </div>
-        <div class="step-card">
-          <span>04</span>
-          <div><strong>오픈채팅으로 이동</strong><p>복사한 양식을 붙여 넣고 주문 내용을 작성하세요.</p></div>
-        </div>
-      </div>
-
-      <div class="order-cta">
-        <h2>주문할 준비가 되셨나요?</h2>
-        <p>상품을 선택한 뒤 오픈채팅으로 문의해 주세요.</p>
-        <button class="primary-btn full-btn" data-page="price">상품 선택하기</button>
-        <a class="dark-btn full-btn" href="https://open.kakao.com/o/s6kZv0Ni"
-           target="_blank" rel="noopener noreferrer">오픈채팅 바로가기 ↗</a>
-      </div>
-    </section>
-<!-- 재윤샵 규칙 페이지 -->
-<section class="page" id="rulesPage">
-  <div class="page-heading">
-    <span class="eyebrow">JAEYUN SHOP · TERMS</span>
-    <h1>재윤샵 규칙</h1>
-    <p>서비스 이용 전 아래 내용을 반드시 확인해 주세요.</p>
-  </div>
-
-
-<div class="jy-rules-panel">
-
-  <div class="jy-rules-hero">
-    <span class="jy-rules-symbol">✦</span>
-    <span class="jy-rules-eyebrow">JAEYUN SHOP · MAGIC ACADEMY</span>
-    <h2>이용 규정 안내</h2>
-    <p>안전하고 원활한 서비스 이용을 위해<br>아래 규정을 꼭 확인해 주세요.</p>
-    <div class="jy-rules-divider">
-      <span>✧</span>
     </div>
-    <div class="jy-rules-notice">
-      <span>✦</span>
-      구매를 진행하시면 아래 규정에 동의한 것으로 간주합니다.
-    </div>
-  </div>
 
-  <div class="jy-rules-list">
+    <!-- SERVICE PAGE -->
+    <div id="servicePage" hidden>
+      <section class="section service-page-section" id="products">
 
-    <article class="jy-rule-card">
-      <div class="jy-rule-number">01</div>
-      <div class="jy-rule-content">
-        <span class="jy-rule-tag">PURCHASE</span>
-        <h3>구매 및 문의 안내</h3>
-        <p>
-          상품을 구매하거나 문의하기 전에 가격표와 상품 설명을
-          충분히 확인해 주세요. 상품 내용이 불분명한 경우에는
-          결제 전에 오픈채팅으로 문의해 주시기 바랍니다.
-        </p>
-      </div>
-      <span class="jy-rule-star">✧</span>
-    </article>
+        <div class="service-page-top">
+          <button class="service-back-button" id="serviceBack">← 홈으로</button>
+          <span class="service-page-label">JAEYUN SHOP SERVICE</span>
+        </div>
 
-    <article class="jy-rule-card">
-      <div class="jy-rule-number">02</div>
-      <div class="jy-rule-content">
-        <span class="jy-rule-tag">REFUND</span>
-        <h3>환불 안내</h3>
-        <p>
-          대리 작업이 진행 중인 경우에는 원칙적으로 환불이 어렵습니다.
-          다만 재윤샵 내부 사정으로 인해 작업을 중단하는 경우에는
-          환불이 가능합니다.
-        </p>
-      </div>
-      <span class="jy-rule-star">✧</span>
-    </article>
+        <div class="section-heading">
+          <div class="eyebrow">PRODUCT COLLECTION</div>
+          <h2>서비스 가격표</h2>
+          <p>원하는 상품을 선택하고 자세한 내용을 확인해 보세요.</p>
+        </div>
 
-    <article class="jy-rule-card">
-      <div class="jy-rule-number">03</div>
-      <div class="jy-rule-content">
-        <span class="jy-rule-tag">PAYMENT</span>
-        <h3>결제 및 작업 안내</h3>
-        <p>
-          결제 방법과 작업 진행 방식은 상담을 통해 안내합니다.
-          안내받은 내용을 충분히 확인한 후 진행 여부를 결정해 주세요.
-          별도 안내 없이 임의로 작업을 진행하지 않습니다.
-        </p>
-      </div>
-      <span class="jy-rule-star">✧</span>
-    </article>
-
-    <article class="jy-rule-card">
-      <div class="jy-rule-number">04</div>
-      <div class="jy-rule-content">
-        <span class="jy-rule-tag">SCHEDULE</span>
-        <h3>작업 시간 및 지연</h3>
-        <p>
-          작업 시간은 상품 종류와 주문량에 따라 달라질 수 있습니다.
-          예상보다 작업이 지연되는 경우에는 오픈채팅을 통해
-          안내해 드립니다.
-        </p>
-      </div>
-      <span class="jy-rule-star">✧</span>
-    </article>
-
-    <article class="jy-rule-card jy-rule-card-special">
-      <div class="jy-rule-number">05</div>
-      <div class="jy-rule-content">
-        <span class="jy-rule-tag">ADDITIONAL FEE</span>
-        <h3>추가 금액 안내</h3>
-        <p>
-          미네랄, 경험치, 차원탐정 아람 대리 서비스는
-          조건에 따라 추가 금액이 발생할 수 있습니다.
-        </p>
-
-        <div class="jy-rule-sublist">
-          <div>
-            <span>01</span>
-            <p>미네랄 대리: 맡겨 주신 미네랄이 기준 수량보다 적은 경우</p>
+        <div class="product-tools">
+          <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="productSearch" placeholder="상품명을 검색해 주세요." autocomplete="off">
+            <button id="clearSearch" aria-label="검색어 지우기">✕</button>
           </div>
-          <div>
-            <span>02</span>
-            <p>경험치 대리: 맡겨 주신 경험치가 기준 수량보다 적은 경우</p>
-          </div>
-          <div>
-            <span>03</span>
-            <p>차원탐정 아람: 기존 안내 조건에 해당하지 않는 경우 추가 금액이 발생할 수 있습니다. (약 0.05)</p>
+
+          <div class="product-tabs" id="productTabs">
+            <button class="tab active" data-category="전체">전체</button>
+            <button class="tab" data-category="리부트">리부트</button>
+            <button class="tab" data-category="경험치">경험치</button>
+            <button class="tab" data-category="미네랄">미네랄</button>
+            <button class="tab" data-category="클랜 미네랄">클랜 미네랄</button>
+            <button class="tab" data-category="마법고">마법고</button>
           </div>
         </div>
-        <p class="jy-rule-caution">
-          ※ 추가 금액 발생 여부와 정확한 금액은 작업 전 상담을 통해 안내합니다.
-        </p>
+
+        <div class="product-grid" id="productList"></div>
+
+      </section>
+
+      <footer class="footer">
+        <div class="footer-logo">JAEYUN SHOP<span>.</span></div>
+        <p>PREMIUM GAME SERVICE</p>
+        <div class="footer-line"></div>
+        <small>© 2026 JAEYUN SHOP. All rights reserved.</small>
+      </footer>
+    </div>
+
+    <!-- GUIDE PAGE -->
+    <div id="guidePage" hidden>
+      <section class="section guide-page-section">
+
+        <div class="service-page-top">
+          <button class="service-back-button" id="guideBack">← 홈으로</button>
+          <span class="service-page-label">JAEYUN SHOP GUIDE</span>
+        </div>
+
+        <div class="section-heading">
+          <div class="eyebrow">INFORMATION</div>
+          <h2>재윤샵 이용 안내</h2>
+          <p>주문 및 이용 전 아래 내용을 확인해 주세요.</p>
+        </div>
+
+        <div class="guide-accordion">
+
+          <details class="guide-accordion-item">
+            <summary>
+              <span class="guide-summary-icon">📌</span>
+              <span class="guide-summary-text">
+                <strong>재윤샵 이용 안내</strong>
+                <small>이용 전 확인해야 할 안내 사항</small>
+              </span>
+              <span class="guide-arrow">⌄</span>
+            </summary>
+
+            <div class="guide-accordion-content">
+              <ul>
+                <li>주문 전 상품의 가격과 내용을 확인해 주세요.</li>
+                <li>대리 , 클랜미네랄 구매 후 환불은 하지 않습니다.</li>
+                <li>추가 요청은 별도 비용이 발생할 수 있습니다.</li>
+                <li>문의 및 주문은 공식 오픈채팅을 이용해 주세요.</li>
+                <li>클랜미네랄은 무조건 바로 클랜을 받을 수 있는 상태로 와주세요</li>
+                <li>동접 2회는 환불 없이 모두 중단됩니다.</li>
+                <li>문의 및 주문은 공식 오픈채팅을 이용해 주세요.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="guide-accordion-item">
+            <summary>
+              <span class="guide-summary-icon">🛒</span>
+              <span class="guide-summary-text">
+                <strong>간편 주문 안내</strong>
+                <small>주문 진행 방법 4단계</small>
+              </span>
+              <span class="guide-arrow">⌄</span>
+            </summary>
+
+            <div class="guide-accordion-content">
+              <div class="order-steps">
+                <div class="order-step">
+                  <span class="step-number">01</span>
+                  <div>
+                    <strong>상품 선택</strong>
+                    <p>원하는 상품을 선택해 주세요.</p>
+                  </div>
+                </div>
+
+                <div class="order-step">
+                  <span class="step-number">02</span>
+                  <div>
+                    <strong>장바구니 담기</strong>
+                    <p>주문할 상품을 장바구니에 담으세요.</p>
+                  </div>
+                </div>
+
+                <div class="order-step">
+                  <span class="step-number">03</span>
+                  <div>
+                    <strong>주문 양식 복사</strong>
+                    <p>장바구니에서 주문 내용을 복사하세요.</p>
+                  </div>
+                </div>
+
+                <div class="order-step">
+                  <span class="step-number">04</span>
+                  <div>
+                    <strong>카카오톡 문의</strong>
+                    <p>복사한 내용을 오픈채팅에 전달하세요.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-logo">JAEYUN SHOP<span>.</span></div>
+        <p>PREMIUM GAME SERVICE</p>
+        <div class="footer-line"></div>
+        <small>© 2026 JAEYUN SHOP. All rights reserved.</small>
+      </footer>
+    </div>
+
+  </main>
+
+  <!-- FLOATING NAV -->
+  <aside class="floating-nav" id="floatingNav">
+    <button class="floating-toggle" id="floatingToggle" aria-label="메뉴 접기" aria-expanded="true">
+      <span id="floatingArrow">›</span>
+    </button>
+
+    <div class="floating-menu">
+      <button class="floating-item active" data-target="home">
+        <span class="floating-icon">⌂</span>
+        <span class="floating-label">홈</span>
+      </button>
+
+      <button class="floating-item" data-target="products">
+        <span class="floating-icon">▦</span>
+        <span class="floating-label">서비스</span>
+      </button>
+
+      <button class="floating-item" data-target="guide">
+        <span class="floating-icon">ⓘ</span>
+        <span class="floating-label">이용안내</span>
+      </button>
+
+      <button class="floating-item" id="navCart">
+        <span class="floating-icon">🛒</span>
+        <span class="floating-label">장바구니</span>
+        <span class="floating-badge" id="sideCartCount">0</span>
+      </button>
+
+      <button class="floating-item" id="navContact">
+        <span class="floating-icon">☏</span>
+        <span class="floating-label">문의</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CART -->
+  <div class="overlay" id="cartOverlay">
+    <div class="drawer" id="cartDrawer">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">YOUR CART</span>
+          <h2>장바구니</h2>
+        </div>
+        <button class="drawer-close" id="cartClose" aria-label="닫기">✕</button>
       </div>
-      <span class="jy-rule-star">✧</span>
-    </article>
 
-    <article class="jy-rule-card">
-      <div class="jy-rule-number">06</div>
-      <div class="jy-rule-content">
-        <span class="jy-rule-tag">ACCOUNT</span>
-        <h3>계정 동시 접속</h3>
-        <p>
-          계정 동시 접속이 2회 발생하면 환불 없이
-          모든 대리 작업이 중단됩니다.
-          이 점을 반드시 유의해 주세요.
-        </p>
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="cart-summary">
+        <div><span>예상 금액</span><strong id="cartTotal">0원</strong></div>
+        <small id="cartPriceNotice"></small>
       </div>
-      <span class="jy-rule-star">✧</span>
-    </article>
 
-    <article class="jy-rule-card">
-      <div class="jy-rule-number">07</div>
-      <div class="jy-rule-content">
-        <span class="jy-rule-tag">CLAN MINERAL</span>
-        <h3>클랜 미네랄 미리 받기</h3>
-        <p>
-          클랜 미네랄 구매를 미리 받는 방식으로 이용하실 경우,
-          클랜 신청을 바로 받을 수 있는 상태로 준비해 주세요.
-          신청을 기다리는 동안 재윤샵의 다른 대리 작업도
-          지연될 수 있습니다.
-        </p>
+      <button class="button button-black full-button" id="copyOrder">주문 양식 복사하기</button>
+      <button class="button button-outline full-button" id="cartContact">카카오톡으로 문의하기 ↗</button>
+      <button class="cart-clear" id="clearCart">장바구니 비우기</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL -->
+  <div class="detail-overlay" id="detailOverlay">
+    <div class="detail-modal">
+      <div class="detail-header">
+        <div><span>PRODUCT DETAIL</span><h2>상품 상세 정보</h2></div>
+        <button id="detailClose" aria-label="닫기">✕</button>
       </div>
-      <span class="jy-rule-star">✧</span>
-    </article>
 
-  </div>
-
-  <div class="jy-rules-footer">
-    <span class="jy-footer-star">✦ ✧ ✦</span>
-    <strong>JAEYUN SHOP</strong>
-    <p>
-      구매를 진행하시면 위의 모든 규정을 확인하고<br>
-      이에 동의한 것으로 간주합니다.
-    </p>
-    <span class="jy-footer-caption">THANK YOU FOR USING OUR SERVICE</span>
-  </div>
-
-</div>
-
-</section>
-  <footer class="footer">
-    <a href="#" class="footer-brand" data-page="home">JAEYUN SHOP®</a>
-    <p>GAME SERVICE CENTER</p>
-    <small>© 2026 JAEYUN SHOP. All rights reserved.</small>
-  </footer>
-
-
-<nav class="side-nav collapsed" id="sideNav">
-  <button type="button" class="side-nav-toggle"
-          id="sideNavToggle" aria-label="메뉴 펼치기"
-          aria-expanded="false">
-    <span id="sideNavArrow">❮</span>
-  </button>
-
-  <div class="side-nav-items">
-    <button class="nav-item active" data-page="home" title="홈">
-      <span class="nav-icon">⌂</span>
-      <small>홈</small>
-    </button>
-
-    <button class="nav-item" data-page="price" title="가격표">
-      <span class="nav-icon">▦</span>
-      <small>가격표</small>
-    </button>
-
-    <button class="nav-item" data-page="cart" title="장바구니">
-      <span class="nav-icon nav-cart">🛒<i id="navCartCount">0</i></span>
-      <small>장바구니</small>
-    </button>
-
-    <button class="nav-item" data-page="order" title="주문 안내">
-      <span class="nav-icon">☷</span>
-      <small>주문 안내</small>
-    </button>
-
-    <button class="nav-item" data-page="rules" title="규칙">
-      <span class="nav-icon">⚖</span>
-      <small>규칙</small>
-    </button>
-  </div>
-
-<!-- MAGIC ACADEMY BGM CONTROL -->
-<div class="side-bgm-panel" id="sideBgmPanel">
-  <div class="side-bgm-title">
-    <span>♫</span> MUSIC PLAYER
-  </div>
-
-  <button type="button" id="bgmToggle" class="bgm-toggle">
-    <span id="bgmToggleIcon">♫</span>
-    <span id="bgmToggleText">음악 켜기</span>
-  </button>
-
-  <div class="bgm-volume-row">
-    <span>볼륨</span>
-    <strong id="bgmVolumeText">10%</strong>
-  </div>
-
-  <input
-    type="range"
-    id="bgmVolume"
-    min="1"
-    max="100"
-    value="10"
-    aria-label="배경음악 볼륨"
-  >
-
-  <div class="bgm-track-name" id="bgmTrackName">
-    MAIN THEME
-  </div>
-</div>
-</nav>
-
-<audio id="mainBgm" loop preload="auto">
-  <source src="Purple Moon (Inst.).mp3" type="audio/mpeg">
-</audio>
-
-<audio id="priceBgm" loop preload="auto">
-  <source src="price-bgm.mp3" type="audio/mpeg">
-</audio>
-
-</nav>
-<audio id="mainBgm" loop preload="auto">
-  <source src="Purple Moon (Inst.).mp3" type="audio/mpeg">
-</audio>
-
-<audio id="priceBgm" loop preload="auto">
-  <source src="price-bgm.mp3" type="audio/mpeg">
-</audio>
-</div>
-
-<!-- 공지 모달 -->
-<div class="modal-backdrop" id="noticeModal" hidden>
-  <div class="modal">
-    <button class="modal-close" data-close="noticeModal" aria-label="닫기">×</button>
-    <span class="eyebrow">JAEYUN SHOP NOTICE</span>
-    <h2>재윤샵 이용 안내</h2>
-    <p>주문 전 가격과 서비스 내용을 확인해 주세요.</p>
-    <div class="notice-box">
-      <strong>📌 원하시는 상품이 없으세요?</strong>
-      <p>원하는 상품이 없으신가요?</p>
-      <p>그럼 편하게 문의 해주세요!</p>
-      <p>친절히 가격까지 다 알려드립니다!</p>
-    </div>
-    <a class="dark-btn full-btn" href="https://open.kakao.com/o/s6kZv0Ni"
-       target="_blank" rel="noopener noreferrer">오픈채팅 바로가기 ↗</a>
-    <div class="modal-bottom">
-      <button id="hideNotice24">24시간 동안 보지 않기</button>
-      <button data-close="noticeModal">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 구매 후기 사진 확대 모달 -->
- <!-- 재윤샵 규칙 정독 확인 팝업 -->
-<div class="jy-rule-check" id="jyRuleCheck" hidden>
-  <div class="jy-rule-check-card">
-
-    <span class="jy-rule-check-label">
-      JAEYUN SHOP
-    </span>
-
-    <h2>잠깐!</h2>
-
-    <p>
-      재윤샵 규칙을<br>
-      <strong>모두 정독하셨나요?</strong>
-    </p>
-
-    <button type="button" id="jyRuleYes">
-      예, 정독하고 문의합니다
-    </button>
-
-    <button type="button" id="jyRuleNo">
-      아니요, 읽지 않았습니다
-    </button>
-
-  </div>
-</div>
-<!-- 클랜 미네랄 재고 위젯 -->
-<section id="clan-stock-widget" hidden>
-  <div class="cs-head">
-    <div>
-      <span class="cs-eyebrow">JAEYUN SHOP</span>
-      <h3 class="cs-title">클랜미네랄 재고</h3>
-      <p class="cs-subtitle">오늘의 클랜미네랄 재고를 확인하세요.</p>
-    </div>
-    <span class="cs-badge"><i></i> 재고 현황</span>
-  </div>
-
-  <div class="cs-panel">
-    <div class="cs-gem">💎</div>
-    <div class="cs-data">
-      <span class="cs-label">구매 가능 재고</span>
-      <div class="cs-number">
-        <strong id="cs-stock-number">3,250,000</strong>
-        <span>미네랄</span>
+      <div class="detail-image-wrap">
+        <img class="detail-image" id="detailImage" src="" alt="상품 이미지">
       </div>
-      <div class="cs-track">
-        <div class="cs-fill" id="cs-stock-fill"></div>
+
+      <div class="detail-category" id="detailCategory"></div>
+      <h3 class="detail-title" id="detailTitle"></h3>
+      <p class="detail-description" id="detailDescription"></p>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-price-row">
+        <span>기본 상품 가격</span>
+        <strong id="detailPrice"></strong>
       </div>
-      <div class="cs-meta">
-        <span id="cs-stock-percent">기준 재고의 100%</span>
-        <span id="cs-stock-time">확인 중</span>
+
+      <div class="option-section">
+        <div class="option-heading">
+          <strong>추가 옵션</strong>
+          <span>선택 사항</span>
+        </div>
+        <div id="detailOptions"></div>
       </div>
+
+      <div class="detail-quantity-row">
+        <strong>수량</strong>
+        <div class="detail-quantity">
+          <button id="detailMinus">−</button>
+          <span id="detailQuantity">1</span>
+          <button id="detailPlus">+</button>
+        </div>
+      </div>
+
+      <div class="detail-total-row">
+        <span>최종 예상 금액</span>
+        <strong id="detailTotal"></strong>
+      </div>
+
+      <p class="detail-price-notice" id="detailPriceNotice"></p>
+      <button class="detail-add-button" id="detailAddCart">장바구니 담기</button>
     </div>
   </div>
 
-  <div class="cs-cards">
-    <div class="cs-mini">
-      <span>재고 상태</span>
-      <strong id="cs-stock-status">재고 있음</strong>
-    </div>
-    <div class="cs-mini">
-      <span>거래 안내</span>
-      <strong>문의 후 진행</strong>
+  <!-- TERMS CONFIRM MODAL -->
+  <div class="terms-overlay" id="termsOverlay">
+    <div class="terms-modal">
+
+      <div class="terms-icon">📋</div>
+
+      <span class="terms-eyebrow">JAEYUN SHOP NOTICE</span>
+
+      <h2>이용약관 확인</h2>
+
+      <p>재윤샵 이용약관을<br>모두 확인하셨나요?</p>
+
+      <div class="terms-buttons">
+        <button id="termsYes" class="terms-yes">네</button>
+        <button id="termsNo" class="terms-no">아니요</button>
+      </div>
+
+      <small>이용약관 확인 후 문의를 진행해 주세요.</small>
+
     </div>
   </div>
 
-  <p class="cs-note">
-    ※ 표시된 수량은 직접 설정한 안내용입니다. 정확한 재고는 오픈채팅으로 문의해 주세요.
-  </p>
-</section>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-/* 구매 후기 데이터 */
-(() => {
-  const grid = document.getElementById("jyReviewGrid");
-  const count = document.getElementById("jyReviewCount");
-  const modal = document.getElementById("jy-review-modal");
-  const modalImage = document.getElementById("jyReviewModalImage");
-  const modalTitle = document.getElementById("jyReviewModalTitle");
-  const modalDescription = document.getElementById("jyReviewModalDescription");
-
-  if (!grid || !count || !modal) return;
-
-const reviews = (window.purchaseReviews || []).filter(item =>
-  item.image &&
-  item.product &&
-  !item.product.startsWith("구매 상품 ")
-);
-
-  count.textContent = reviews.length + " REVIEWS";
-
-  if (reviews.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "review-empty";
-    empty.textContent = "아직 등록된 구매후기가 없습니다.\n후기 사진과 상품 정보를 추가해 주세요.";
-    grid.append(empty);
-  }
-
-  reviews.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "review-card";
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-
-    const photo = document.createElement("div");
-    photo.className = "review-photo";
-
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.product + " 구매후기";
-    img.loading = "lazy";
-
-    img.onerror = () => {
-      card.remove();
-      count.textContent = grid.querySelectorAll(".review-card").length + " REVIEWS";
-    };
-
-    photo.append(img);
-
-    const info = document.createElement("div");
-    info.className = "review-info";
-
-    const tag = document.createElement("span");
-    tag.className = "review-tag";
-    tag.textContent = "구매후기";
-
-    const product = document.createElement("strong");
-    product.className = "review-product";
-    product.textContent = item.product;
-
-    const description = document.createElement("p");
-    description.className = "review-text";
-    description.textContent = item.review || "구매 감사합니다!";
-
-    info.append(tag, product, description);
-    card.append(photo, info);
-
-    const openModal = () => {
-      modalImage.src = item.image;
-      modalTitle.textContent = item.product;
-      modalDescription.textContent = item.review || "";
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-    };
-
-    card.addEventListener("click", openModal);
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openModal();
-      }
-    });
-
-    grid.append(card);
-  });
-
-  function closeModal() {
-    modal.classList.remove("open");
-    document.body.style.overflow = "";
-    modalImage.removeAttribute("src");
-  }
-
-  document.getElementById("jyReviewModalClose")
-    ?.addEventListener("click", closeModal);
-
-  modal.addEventListener("click", event => {
-    if (event.target === modal) closeModal();
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeModal();
-  });
-})();
-
-/* 클랜 재고 표시 */
-(() => {
-  const widget = document.getElementById("clan-stock-widget");
-  if (!widget || widget.dataset.ready) return;
-  widget.dataset.ready = "true";
-
-  const stock = 3250000;
-  const maxStock = 3250000;
-  const $ = selector => widget.querySelector(selector);
-
-  const safeStock = Math.max(0, stock);
-  const ratio = Math.max(0, Math.min(100, safeStock / maxStock * 100));
-
-  $("#cs-stock-number").textContent = safeStock.toLocaleString("ko-KR");
-  $("#cs-stock-fill").style.width = ratio + "%";
-  $("#cs-stock-percent").textContent = "기준 재고의 " + Math.round(ratio) + "%";
-
-  const status = $("#cs-stock-status");
-  status.textContent = safeStock <= 0 ? "재고 소진" :
-    safeStock < maxStock * 0.2 ? "재고 부족" : "재고 있음";
-
-  function syncVisibility() {
-    const page = document.getElementById("pricePage");
-    const clanSelected = [...document.querySelectorAll(".filter-chip")]
-      .some(button =>
-        button.dataset.filter === "clan" &&
-        button.classList.contains("selected")
-      );
-
-    widget.hidden = !(page && page.classList.contains("active") && clanSelected);
-  }
-
-  const pricePage = document.getElementById("pricePage");
-  if (pricePage) {
-    const notice = pricePage.querySelector(".notice-inline");
-    if (notice) pricePage.insertBefore(widget, notice);
-    else pricePage.appendChild(widget);
-  }
-
-  document.addEventListener("click", () => {
-    requestAnimationFrame(syncVisibility);
-  });
-
-  const observer = new MutationObserver(syncVisibility);
-  if (pricePage) {
-    observer.observe(pricePage, {
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-  }
-
-  document.querySelectorAll(".filter-chip").forEach(button => {
-    observer.observe(button, {
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-  });
-
-  $("#cs-stock-time").textContent = "확인 " +
-    new Date().toLocaleTimeString("ko-KR", {
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-
-  syncVisibility();
-})();
-</script>
-
-<script src="script.js"></script>
-
-<style>
-
-/* =========================================================
-   JAEYUN SHOP — MAGIC ACADEMY FINAL THEME
-   Moonlight / Fantasy / Gothic
-   기존 레이아웃 및 기능 유지
-========================================================= */
-
-:root {
-  color-scheme: dark;
-  --bg: #100b24;
-  --white: #211638;
-  --ink: #f4eaff;
-  --muted: #b7a7d5;
-  --line: rgba(190, 158, 255, .28);
-  --blue: #a98aff;
-  --blue-light: #302052;
-  --jy-pink: #d6a5ff;
-  --jy-sky: #8d9fff;
-  --jy-shadow: 0 12px 35px rgba(0,0,0,.35);
-}
-
-/* 전체 배경 */
-html, body {
-  background-color: #0b071b !important;
-  color: #eee7ff !important;
-}
-
-body {
-  background:
-    radial-gradient(ellipse at 50% 0%, #35205f 0%, transparent 48%),
-    radial-gradient(circle at 10% 40%, #241344 0%, transparent 35%),
-    linear-gradient(180deg, #100b24, #17102e 55%, #0d091c) !important;
-}
-
-.app {
-  background: transparent !important;
-  color: #eee7ff !important;
-}
-
-/* 상품 글씨 검정색 강제 설정 제거 */
-.product-info h3,
-.product-name,
-.product-description,
-.product-price,
-.product-price small,
-.product-category,
-.product-tag,
-.product-info,
-.product-info p,
-.product-info strong,
-.product-info span {
-  color: #eee7ff !important;
-}
-
-.product-info h3,
-.product-name {
-  color: #f4eaff !important;
-}
-
-.product-description {
-  color: #b5a6d0 !important;
-}
-
-.product-price {
-  color: #e1c1ff !important;
-  text-shadow: 0 0 12px #b58bff44 !important;
-}
-
-.product-price small {
-  color: #c6b3e3 !important;
-}
-
-.product-category {
-  color: #e0c5ff !important;
-  background: #3a285e !important;
-  border-color: #8e6dbd !important;
-}
-
-/* 전체 헤더 */
-.header {
-  background: rgba(17, 11, 37, .95) !important;
-  border-bottom: 1px solid #76589f !important;
-  box-shadow: 0 5px 25px #0005 !important;
-  backdrop-filter: blur(20px) !important;
-}
-
-.brand-logo {
-  background: linear-gradient(145deg, #d8c0ff, #8060c7) !important;
-  color: #20123c !important;
-  border: 1px solid #d5baff !important;
-  box-shadow: 0 0 18px #a77cff55 !important;
-}
-
-.brand-copy strong {
-  color: #f4eaff !important;
-}
-
-.brand-copy small {
-  color: #b7a6d4 !important;
-}
-
-/* 메인 배너 */
-.hero {
-  position: relative;
-  overflow: hidden !important;
-  background:
-    radial-gradient(circle at 85% 15%, #6848a566, transparent 35%),
-    radial-gradient(circle at 10% 90%, #38215f, transparent 45%),
-    linear-gradient(145deg, #21153f, #110b26) !important;
-  border: 1px solid #8566bd !important;
-  border-radius: 24px !important;
-  box-shadow:
-    0 0 30px #7953ba30,
-    inset 0 0 30px #9b76d21a !important;
-}
-
-.hero h1,
-.section-heading h2,
-.page-heading h1 {
-  color: #f4edff !important;
-  text-shadow: 0 2px 15px #b28aff30 !important;
-}
-
-.hero h1 span {
-  color: #d2adff !important;
-}
-
-.hero > p,
-.page-heading p {
-  color: #b5a6d4 !important;
-}
-
-.eyebrow {
-  color: #c4a7ff !important;
-}
-
-.live-dot {
-  background: #e4c4ff !important;
-  box-shadow: 0 0 12px #c69aff !important;
-}
-
-/* 공통 버튼 */
-.primary-btn,
-.dark-btn,
-.icon-btn,
-.header-chat {
-  background: linear-gradient(135deg, #b18ce9, #7050b0) !important;
-  color: white !important;
-  border: 1px solid #d3b5ff !important;
-  border-radius: 13px !important;
-  box-shadow: 0 5px 18px #8c64d744 !important;
-}
-
-/* 카테고리 */
-.category-card {
-  background: linear-gradient(145deg, #261b46, #17102f) !important;
-  color: #f2eaff !important;
-  border: 1px solid #70549e !important;
-  border-radius: 17px !important;
-  box-shadow: 0 7px 20px #0004 !important;
-}
-
-.category-card strong {
-  color: #f5edff !important;
-}
-
-.category-card small {
-  color: #b8a5dc !important;
-}
-
-.category-icon {
-  background: linear-gradient(145deg, #49316e, #2b1c4b) !important;
-  color: #e2c4ff !important;
-  border: 1px solid #8869b9 !important;
-}
-
-/* 프로모션 */
-.promo-card,
-.order-cta {
-  background:
-    radial-gradient(circle at 100% 0%, #704caa55, transparent 40%),
-    linear-gradient(145deg, #291b49, #15102d) !important;
-  border: 1px solid #8565b5 !important;
-  color: #f5edff !important;
-  border-radius: 20px !important;
-  box-shadow: 0 10px 30px #0004 !important;
-}
-
-.promo-card h2,
-.order-cta h2 {
-  color: #f3e9ff !important;
-}
-
-.promo-card p,
-.order-cta p {
-  color: #b7a5d6 !important;
-}
-
-/* 가격표 검색 */
-.search-box {
-  background: #1d1535 !important;
-  border: 1px solid #70549e !important;
-  border-radius: 13px !important;
-}
-
-.search-box input {
-  color: #fff !important;
-}
-
-.search-box input::placeholder {
-  color: #9585b7 !important;
-}
-
-/* 카테고리 필터 */
-.filter-chip {
-  background: #21183c !important;
-  border: 1px solid #69518f !important;
-  color: #c4b3e4 !important;
-}
-
-.filter-chip.selected {
-  background: linear-gradient(135deg, #a77cde, #6849a5) !important;
-  border-color: #d7baff !important;
-  color: white !important;
-  box-shadow: 0 0 15px #a47be655 !important;
-}
-
-/* 상품 카드 */
-.product-card {
-  background: linear-gradient(160deg, #281d45, #17102d) !important;
-  border: 1px solid #755a9e !important;
-  border-radius: 17px !important;
-  box-shadow: 0 8px 22px #0005 !important;
-  overflow: hidden !important;
-}
-
-.product-card:hover {
-  border-color: #c09aff !important;
-  box-shadow: 0 0 20px #9d75d955 !important;
-}
-
-.product-image {
-  background: #211538 !important;
-  border-bottom: 1px solid #775aa5 !important;
-}
-
-.product-info {
-  background: linear-gradient(180deg, #251a41, #17102d) !important;
-}
-
-.product-category {
-  background: #3a285e !important;
-  color: #e0c5ff !important;
-  border: 1px solid #8e6dbd !important;
-}
-
-.product-info h3 {
-  color: #f4eaff !important;
-}
-
-.product-description {
-  color: #b5a6d0 !important;
-}
-
-.product-price {
-  color: #e1c1ff !important;
-}
-
-.product-price small {
-  color: #c6b3e3 !important;
-}
-
-/* 장바구니 버튼 */
-.add-cart-btn {
-  background: linear-gradient(135deg, #4c3676, #30204f) !important;
-  color: #ead9ff !important;
-  border: 1px solid #9574c5 !important;
-  border-radius: 11px !important;
-}
-
-.add-cart-btn:hover {
-  background: linear-gradient(135deg, #7152a5, #49316e) !important;
-}
-
-/* 장바구니 */
-.cart-item,
-.summary-card,
-.step-card {
-  background: linear-gradient(145deg, #281d45, #19112f) !important;
-  border: 1px solid #70549c !important;
-  color: #f1eaff !important;
-  box-shadow: 0 7px 20px #0004 !important;
-}
-
-.cart-item-info strong,
-.step-card strong {
-  color: #f5edff !important;
-}
-
-.cart-item-info small,
-.step-card p,
-.summary-caption {
-  color: #b3a3d1 !important;
-}
-
-.cart-item-icon {
-  background: #3b285d !important;
-  color: #e4c5ff !important;
-}
-
-.cart-item-right strong,
-.summary-line strong {
-  color: #dfbdff !important;
-}
-
-.remove-item,
-.clear-cart-btn {
-  color: #d8a9ff !important;
-}
-
-/* 빈 장바구니 */
-.empty-state {
-  background: #211638 !important;
-  border: 1px dashed #8062ad !important;
-  color: #e7d8ff !important;
-}
-
-.empty-state p {
-  color: #b3a2d2 !important;
-}
-
-/* 주문 안내 */
-.order-warning,
-.notice-inline {
-  background: #24183e !important;
-  border: 1px solid #7959a6 !important;
-  color: #eee4ff !important;
-}
-
-.notice-inline strong {
-  color: #dfc1ff !important;
-}
-
-.notice-inline p {
-  color: #b7a6d4 !important;
-}
-
-/* 규칙 페이지 */
-.jy-rules-panel {
-  background: linear-gradient(145deg, #281b49, #17102e) !important;
-  border: 1px solid #7959a6 !important;
-  box-shadow: 0 8px 25px #0005 !important;
-}
-
-.jy-rules-panel h2,
-.jy-rule-item strong {
-  color: #f0e5ff !important;
-}
-
-.jy-rules-intro,
-.jy-rule-item p,
-.jy-rules-footer {
-  color: #b5a6d4 !important;
-}
-
-.jy-rule-item {
-  border-left-color: #b18ce9 !important;
-}
-
-.jy-rules-footer {
-  border-top-color: #60477f !important;
-}
-
-/* 규칙 확인 팝업 */
-#jyRuleCheck {
-  background: rgba(7, 4, 20, .82) !important;
-}
-
-#jyRuleCheck .jy-rule-check-card {
-  background: linear-gradient(145deg, #302052, #17102d) !important;
-  border: 1px solid #a27bd4 !important;
-  box-shadow: 0 0 40px #9a6bd955 !important;
-}
-
-#jyRuleCheck .jy-rule-check-label {
-  color: #d4baff !important;
-}
-
-#jyRuleCheck h2 {
-  color: #f4eaff !important;
-}
-
-#jyRuleCheck p {
-  color: #c0afd9 !important;
-}
-
-#jyRuleCheck p strong {
-  color: #e0c1ff !important;
-}
-
-#jyRuleYes {
-  background: linear-gradient(135deg, #b18ce9, #7050b0) !important;
-  color: #fff !important;
-}
-
-#jyRuleNo {
-  background: #30204f !important;
-  color: #e0c9ff !important;
-}
-
-/* 후기 */
-#jy-review-section {
-  background: linear-gradient(145deg, #24183f, #140e29) !important;
-  border: 1px solid #72539d !important;
-  border-radius: 19px !important;
-  box-shadow: 0 8px 25px #0004 !important;
-  color: #f1eaff !important;
-}
-
-#jy-review-section h3,
-#jy-review-section .review-product,
-#jy-review-section .review-text,
-#jy-review-section .review-subtitle {
-  color: #eee7ff !important;
-}
-
-#jy-review-modal.open {
-  background: rgba(7, 4, 20, .88) !important;
-}
-
-#jy-review-modal .review-modal-box {
-  background: #211638 !important;
-  border: 1px solid #9673c4 !important;
-}
-
-#jy-review-modal .review-modal-title,
-#jy-review-modal .review-modal-description {
-  color: #f1eaff !important;
-}
-
-#jy-review-modal .review-modal-close {
-  background: linear-gradient(135deg, #9871d0, #60438f) !important;
-  color: white !important;
-}
-
-/* 하단 네비게이션 */
-.bottom-nav {
-  background: rgba(20, 13, 40, .96) !important;
-  border: 1px solid #76589f !important;
-  border-bottom: 0 !important;
-  box-shadow: 0 -8px 30px #0006 !important;
-  backdrop-filter: blur(20px) !important;
-}
-
-.nav-item {
-  color: #9585b7 !important;
-}
-
-.nav-item.active {
-  color: #e2c3ff !important;
-}
-
-.nav-item.active .nav-icon {
-  color: #e2c3ff !important;
-  filter: drop-shadow(0 0 7px #bb8aff);
-}
-
-/* 푸터 */
-.footer {
-  border-top: 1px solid #493462 !important;
-  color: #c1b0dc !important;
-}
-
-.footer-brand {
-  color: #dfc1ff !important;
-}
-
-.footer p,
-.footer small {
-  color: #9585b5 !important;
-}
-
-/* 입력창 */
-input,
-textarea,
-select {
-  background: #1d1534 !important;
-  color: #f4eaff !important;
-  border-color: #73569d !important;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #9181b0 !important;
-}
-
-/* 토스트 */
-.toast.show {
-  background: #30204f !important;
-  color: white !important;
-  border: 1px solid #a886dc !important;
-  box-shadow: 0 0 20px #986bc955 !important;
-}
-
-/* 재고 위젯 */
-#clan-stock-widget {
-  background: linear-gradient(145deg, #281b49, #17102e) !important;
-  border: 1px solid #9572c6 !important;
-  color: #f4eaff !important;
-  box-shadow: 0 0 25px #8d67c433 !important;
-}
-
-#clan-stock-widget .cs-title,
-#clan-stock-widget .cs-number strong {
-  color: #e4caff !important;
-}
-
-#clan-stock-widget .cs-subtitle,
-#clan-stock-widget .cs-label,
-#clan-stock-widget .cs-meta,
-#clan-stock-widget .cs-note {
-  color: #b9a8d9 !important;
-}
-
-#clan-stock-widget .cs-panel,
-#clan-stock-widget .cs-mini {
-  background: #211638 !important;
-  border-color: #654a91 !important;
-}
-
-#clan-stock-widget .cs-mini strong {
-  color: #f0e5ff !important;
-}
-
-#clan-stock-widget .cs-track {
-  background: #3b2b57 !important;
-}
-
-#clan-stock-widget .cs-fill {
-  background: linear-gradient(90deg, #9671d7, #d5aaff) !important;
-}
-
-/* 모바일 */
-@media (max-width: 600px) {
-  html,
-  body {
-    background-color: #0b071b !important;
-  }
-
-  .bottom-nav {
-    background: rgba(20, 13, 40, .97) !important;
-  }
-}
-
-/* 로고 은은한 마법 발광 */
-@keyframes magicGlow {
-  0%, 100% {
-    box-shadow: 0 0 8px #a77cdd33;
-  }
-
-  50% {
-    box-shadow: 0 0 20px #b68aff66;
-  }
-}
-
-.brand-logo {
-  animation: magicGlow 4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-logo {
-    animation: none !important;
-  }
-}
-
-/* =================================
-   MAGIC ACADEMY PRICE THEME
-================================= */
-
-.filter-chip[data-filter="magicgo"] {
-  position: relative;
-  overflow: hidden;
-  flex-shrink: 0;
-  color: #f5e9ff !important;
-  border: 1px solid #b99aff !important;
-  background:
-    radial-gradient(circle at 20% 0%, #a879ff55, transparent 55%),
-    linear-gradient(135deg, #24133f, #48246f 55%, #24143f) !important;
-  box-shadow:
-    0 0 10px #a879ff55,
-    inset 0 0 12px #c7a5ff22 !important;
-  letter-spacing: .2px;
-}
-
-.filter-chip[data-filter="magicgo"]::before {
-  content: "✦";
-  position: absolute;
-  top: 2px;
-  right: 7px;
-  color: #f8d98b;
-  font-size: 9px;
-  animation: magicSparkle 2s ease-in-out infinite;
-}
-
-.filter-chip[data-filter="magicgo"].selected {
-  color: #fff8d9 !important;
-  border-color: #f4d58b !important;
-  background:
-    radial-gradient(circle at 15% 0%, #fff1bd66, transparent 45%),
-    linear-gradient(135deg, #6740a2, #a16be0, #56318d) !important;
-  box-shadow:
-    0 0 8px #c69aff,
-    0 0 20px #a879ff99,
-    inset 0 0 15px #fff4d933 !important;
-  transform: translateY(-1px);
-}
-
-@keyframes magicSparkle {
-  0%, 100% {
-    opacity: .45;
-    transform: scale(.8) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.25) rotate(25deg);
-  }
-}
-
-/* 마법고 상품 카드 */
-.product-card[data-category="magicgo"] {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #b99aff !important;
-  background:
-    radial-gradient(circle at 100% 0%, #a879ff25, transparent 45%),
-    linear-gradient(145deg, #211333, #302044 65%, #1d142c) !important;
-  box-shadow:
-    0 8px 24px #120a2225,
-    inset 0 0 20px #a879ff12 !important;
-}
-
-.product-card[data-category="magicgo"]::after {
-  content: "✧";
-  position: absolute;
-  top: 10px;
-  right: 13px;
-  color: #f5d68b;
-  font-size: 19px;
-  pointer-events: none;
-  text-shadow: 0 0 12px #f5d68b;
-}
-
-.product-card[data-category="magicgo"] .product-info h3 {
-  color: #fff2d2 !important;
-}
-
-.product-card[data-category="magicgo"] .product-description {
-  color: #c5b1df !important;
-}
-
-.product-card[data-category="magicgo"] .product-price {
-  color: #f2d18b !important;
-}
-
-.product-card[data-category="magicgo"] .product-category {
-  color: #e3c5ff !important;
-  background: #7046a455 !important;
-  border: 1px solid #b58be866;
-}
-
-.product-card[data-category="magicgo"] .product-image {
-  background: linear-gradient(135deg, #34204f, #171020) !important;
-}
-
-.product-card[data-category="magicgo"] .add-cart-btn {
-  color: #fff4d7 !important;
-  border: 1px solid #c6a0ff !important;
-  background: linear-gradient(135deg, #7548ae, #a16bd8) !important;
-  box-shadow: 0 0 12px #a879ff44;
-}
-
-.product-card[data-category="magicgo"] .add-cart-btn:hover {
-  box-shadow: 0 0 20px #c59aff99;
-  transform: translateY(-2px);
-}
-
-/* =================================
-   RIGHT FLOATING NAVIGATION
-================================= */
-
-.app {
-  overflow: visible !important;
-}
-
-.side-nav {
-  position: fixed !important;
-  top: 50% !important;
-  right: 0 !important;
-  z-index: 9999 !important;
-
-  width: 76px;
-  padding: 9px 7px;
-  transform: translateY(-50%);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-
-  background: linear-gradient(160deg,
-    rgba(35, 19, 58, .97),
-    rgba(17, 11, 32, .98)) !important;
-
-  border: 1px solid #9e76d4 !important;
-  border-right: 0 !important;
-  border-radius: 16px 0 0 16px !important;
-
-  box-shadow:
-    0 0 18px #9b69db33,
-    inset 0 0 18px #b68aff12 !important;
-
-  transition: width .28s ease, padding .28s ease;
-}
-
-.side-nav-toggle {
-  width: 34px;
-  height: 30px;
-  flex-shrink: 0;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid #9d79c8 !important;
-  border-radius: 10px !important;
-  background: #392052 !important;
-  color: #f1d7ff !important;
-
-  cursor: pointer;
-  font-size: 15px;
-  transition: .2s ease;
-}
-
-.side-nav-toggle:hover {
-  background: #633b83 !important;
-  box-shadow: 0 0 12px #b77aff77;
-}
-
-.side-nav-items {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  width: 100%;
-}
-
-.side-nav .nav-item {
-  width: 100%;
-  min-height: 52px;
-  padding: 6px 2px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-
-  border: 0 !important;
-  border-radius: 10px !important;
-  background: transparent !important;
-
-  color: #bda9d8 !important;
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-.side-nav .nav-icon {
-  font-size: 19px;
-  line-height: 1.2;
-}
-
-.side-nav .nav-item small {
-  font-size: 9px;
-  white-space: nowrap;
-}
-
-.side-nav .nav-item.active {
-  color: #f4d68f !important;
-  background: #a879ff22 !important;
-  box-shadow: inset 0 0 0 1px #c59aff55;
-}
-
-.side-nav .nav-item:hover {
-  color: #fff !important;
-  background: #a879ff22 !important;
-}
-
-/* 접힌 상태: 작은 화살표만 */
-.side-nav.collapsed {
-  width: 42px;
-  padding: 8px 4px;
-}
-
-.side-nav.collapsed .side-nav-items {
-  display: none;
-}
-
-.side-nav.collapsed .side-nav-toggle {
-  width: 30px;
-  height: 38px;
-}
-
-/* 펼친 상태 */
-.side-nav:not(.collapsed) {
-  width: 76px;
-}
-
-/* 오른쪽 가장자리 여백 */
-@media (max-width: 600px) {
-  .side-nav {
-    right: 0 !important;
-  }
-}
-
-/* 데스크톱에서는 약간 안쪽에 */
-@media (min-width: 601px) {
-  .side-nav {
-    right: max(0px, calc((100vw - 480px) / 2 - 76px)) !important;
-  }
-}
-
-/* ==========================================
-   JAEYUN SHOP - MAGIC ACADEMY RULES
-========================================== */
-
-#rulesPage .page-heading {
-  margin-bottom: 20px;
-}
-
-#rulesPage .page-heading h1 {
-  color: #f4eaff !important;
-  letter-spacing: -1px;
-}
-
-#rulesPage .page-heading p {
-  color: #b9a9d2 !important;
-}
-
-/* 전체 규칙 패널 */
-
-#rulesPage .jy-rules-panel {
-  position: relative;
-  overflow: hidden;
-  padding: 0 !important;
-  border: 1px solid #76549f !important;
-  border-radius: 23px !important;
-  color: #e9def7 !important;
-
-  background:
-    radial-gradient(ellipse at 50% 0%, #8654b933, transparent 45%),
-    linear-gradient(160deg, #211333 0%, #171023 100%) !important;
-
-  box-shadow:
-    0 14px 40px #08051055,
-    inset 0 0 35px #a879ff0b !important;
-}
-
-/* 상단 타이틀 */
-
-#rulesPage .jy-rules-hero {
-  position: relative;
-  padding: 27px 20px 20px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 50% 0%, #a879ff25, transparent 65%);
-}
-
-#rulesPage .jy-rules-symbol {
-  display: block;
-  margin-bottom: 12px;
-  color: #f2d58e;
-  font-size: 29px;
-  text-shadow: 0 0 18px #f2d58e88;
-}
-
-#rulesPage .jy-rules-eyebrow {
-  display: block;
-  color: #c39ae9;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-#rulesPage .jy-rules-hero h2 {
-  margin: 10px 0 9px;
-  color: #fff0d0 !important;
-  font-size: 23px;
-  font-weight: 950;
-  letter-spacing: -1px;
-}
-
-#rulesPage .jy-rules-hero > p {
-  margin: 0;
-  color: #bba9d1 !important;
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-#rulesPage .jy-rules-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0 16px;
-  color: #e7c98d;
-}
-
-#rulesPage .jy-rules-divider::before,
-#rulesPage .jy-rules-divider::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, transparent, #a77bd1);
-}
-
-#rulesPage .jy-rules-divider::after {
-  background: linear-gradient(90deg, #a77bd1, transparent);
-}
-
-#rulesPage .jy-rules-divider span {
-  font-size: 15px;
-}
-
-#rulesPage .jy-rules-notice {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 11px 10px;
-  border: 1px solid #9b73c455;
-  border-radius: 12px;
-  background: #8e61b51c;
-  color: #e3c9ff;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-#rulesPage .jy-rules-notice span {
-  color: #f2d58e;
-}
-
-/* 규칙 목록 */
-
-#rulesPage .jy-rules-list {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  padding: 0 13px 18px;
-}
-
-#rulesPage .jy-rule-card {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  min-width: 0;
-  padding: 16px 13px;
-  overflow: hidden;
-
-  border: 1px solid #76549f88;
-  border-radius: 15px;
-
-  background:
-    radial-gradient(circle at 100% 0%, #9b70c51b, transparent 48%),
-    linear-gradient(145deg, #302044, #241831);
-
-  box-shadow:
-    0 5px 15px #08051022,
-    inset 0 0 14px #c49aff08;
-}
-
-#rulesPage .jy-rule-number {
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-
-  border: 1px solid #b28bd7;
-  border-radius: 11px;
-
-  background: linear-gradient(145deg, #754ca0, #493064);
-  color: #f8e2ad;
-  font-size: 12px;
-  font-weight: 950;
-
-  box-shadow: 0 0 13px #a879ff22;
-}
-
-#rulesPage .jy-rule-content {
-  flex: 1;
-  min-width: 0;
-  padding-right: 5px;
-}
-
-#rulesPage .jy-rule-tag {
-  display: block;
-  margin: 1px 0 5px;
-  color: #c29be9;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 1.3px;
-}
-
-#rulesPage .jy-rule-content h3 {
-  margin: 0 0 9px;
-  color: #fff0d5 !important;
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: -.3px;
-}
-
-#rulesPage .jy-rule-content > p {
-  margin: 0;
-  color: #c8b9dc !important;
-  font-size: 11px;
-  line-height: 1.85;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-
-#rulesPage .jy-rule-star {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  color: #e6c68b;
-  font-size: 12px;
-  opacity: .8;
-}
-
-/* 추가 금액 안내 */
-
-#rulesPage .jy-rule-card-special {
-  border-color: #b18bd6;
-  background:
-    radial-gradient(circle at 100% 0%, #c49aff2a, transparent 55%),
-    linear-gradient(145deg, #38234e, #261832);
-}
-
-#rulesPage .jy-rule-card-special .jy-rule-number {
-  background: linear-gradient(145deg, #a16bcf, #67418f);
-  border-color: #d4b0f0;
-}
-
-#rulesPage .jy-rule-sublist {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 13px;
-}
-
-#rulesPage .jy-rule-sublist > div {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 10px;
-  border: 1px solid #b18bd633;
-  border-radius: 10px;
-  background: #140d204d;
-}
-
-#rulesPage .jy-rule-sublist > div > span {
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  border-radius: 7px;
-  background: #9b70c544;
-  color: #f3d69b;
-  font-size: 9px;
-  font-weight: 900;
-}
-
-#rulesPage .jy-rule-sublist p {
-  margin: 0;
-  color: #e0d0f1;
-  font-size: 10px;
-  line-height: 1.75;
-  word-break: keep-all;
-}
-
-#rulesPage .jy-rule-caution {
-  margin-top: 11px !important;
-  padding: 9px 10px;
-  border-radius: 9px;
-  background: #f1d58e12;
-  color: #f1d58e !important;
-  font-size: 9px !important;
-}
-
-/* 하단 마무리 */
-
-#rulesPage .jy-rules-footer {
-  position: relative;
-  margin: 0 13px 15px;
-  padding: 19px 13px;
-  border: 1px solid #8965ad77;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #37224b, #241831);
-  text-align: center;
-}
-
-#rulesPage .jy-footer-star {
-  display: block;
-  margin-bottom: 9px;
-  color: #f0d18d;
-  font-size: 14px;
-  letter-spacing: 5px;
-}
-
-#rulesPage .jy-rules-footer strong {
-  display: block;
-  color: #f5dca7;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-#rulesPage .jy-rules-footer p {
-  margin: 9px 0 12px;
-  color: #cbb9df;
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-#rulesPage .jy-footer-caption {
-  color: #a98bc9;
-  font-size: 8px;
-  letter-spacing: 1.4px;
-}
-
-/* 모바일 간격 조정 */
-
-@media (max-width: 380px) {
-  #rulesPage .jy-rules-hero {
-    padding: 23px 14px 17px;
-  }
-
-  #rulesPage .jy-rules-list {
-    padding-right: 9px;
-    padding-left: 9px;
-  }
-
-  #rulesPage .jy-rule-card {
-    gap: 9px;
-    padding: 13px 10px;
-  }
-
-  #rulesPage .jy-rule-number {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
-
-  #rulesPage .jy-rule-content > p {
-    font-size: 10px;
-  }
-}
-
-/* ==========================================
-   JAEYUN SHOP - MAGIC CART REDESIGN
-   마법 아카데미 장바구니 디자인
-========================================== */
-
-/* 장바구니 페이지 */
-#cartPage {
-  position: relative;
-  padding-bottom: 35px;
-}
-
-/* 상단 제목 */
-#cartPage .page-heading {
-  position: relative;
-  margin-bottom: 24px;
-  padding: 5px 2px 12px;
-}
-
-#cartPage .page-heading::after {
-  content: "✦";
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  color: #e8c98c;
-  font-size: 25px;
-  text-shadow: 0 0 16px #e8c98c99;
-  animation: cartMagicStar 3s ease-in-out infinite;
-}
-
-#cartPage .eyebrow {
-  color: #c49bea !important;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-#cartPage .page-heading h1 {
-  color: #fff0d8 !important;
-  font-size: 29px;
-  font-weight: 950;
-  letter-spacing: -1.2px;
-  margin: 10px 0 7px;
-  text-shadow: 0 0 18px #b78ae733;
-}
-
-#cartPage .page-heading p {
-  color: #bba9d1 !important;
-  font-size: 11px;
-}
-
-/* ==========================================
-   상품 목록
-========================================== */
-
-#cartPage .cart-items {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  margin-bottom: 18px;
-}
-
-#cartPage .cart-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  min-width: 0;
-  padding: 15px 13px;
-
-  border: 1px solid #8963b3 !important;
-  border-radius: 18px !important;
-
-  background:
-    radial-gradient(circle at 0% 0%, #a879ff20, transparent 48%),
-    linear-gradient(145deg, #302044, #21152f) !important;
-
-  box-shadow:
-    0 7px 22px #08051030,
-    inset 0 0 18px #c49aff0a !important;
-
-  transition: .25s ease;
-}
-
-#cartPage .cart-item:hover {
-  border-color: #c49bea !important;
-  box-shadow:
-    0 8px 25px #a879ff22,
-    inset 0 0 20px #c49aff12 !important;
-  transform: translateY(-2px);
-}
-
-/* 상품 아이콘 */
-#cartPage .cart-item-icon {
-  flex: 0 0 46px;
-  width: 46px;
-  height: 46px;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid #a982d1 !important;
-  border-radius: 14px !important;
-
-  background:
-    radial-gradient(circle at 30% 20%, #c49aff44, transparent 65%),
-    #39264f !important;
-
-  color: #f4d89b !important;
-  font-size: 21px;
-
-  box-shadow: 0 0 15px #a879ff20;
-}
-
-/* 상품명 및 수량 */
-#cartPage .cart-item-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-#cartPage .cart-item-info strong {
-  color: #fff0d8 !important;
-  font-size: 12px;
-  font-weight: 850;
-  line-height: 1.5;
-  word-break: keep-all;
-}
-
-#cartPage .cart-item-info small {
-  color: #bda9d6 !important;
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-/* 상품 금액 및 삭제 */
-#cartPage .cart-item-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 9px;
-  flex-shrink: 0;
-}
-
-#cartPage .cart-item-right strong {
-  color: #f3d28e !important;
-  font-size: 12px;
-  font-weight: 900;
-  white-space: nowrap;
-}
-
-#cartPage .remove-item {
-  padding: 4px 8px;
-  border: 1px solid #a879ff44 !important;
-  border-radius: 8px;
-  background: #a879ff12 !important;
-  color: #d4b6f3 !important;
-  font-size: 10px;
-  transition: .2s ease;
-}
-
-#cartPage .remove-item:hover {
-  color: #fff !important;
-  background: #9b65c744 !important;
-  border-color: #c49bea !important;
-}
-
-/* ==========================================
-   주문 요약 카드
-========================================== */
-
-#cartPage .summary-card {
-  position: relative;
-  overflow: hidden;
-
-  padding: 21px 17px 18px !important;
-  border: 1px solid #a17ac7 !important;
-  border-radius: 21px !important;
-
-  background:
-    radial-gradient(circle at 100% 0%, #a879ff24, transparent 45%),
-    linear-gradient(155deg, #302044, #1d142b 75%) !important;
-
-  box-shadow:
-    0 12px 30px #08051035,
-    inset 0 0 25px #c49aff0a !important;
-}
-
-#cartPage .summary-card::before {
-  content: "✧";
-  position: absolute;
-  top: 12px;
-  right: 17px;
-  color: #e8c98c;
-  font-size: 18px;
-  opacity: .8;
-  pointer-events: none;
-}
-
-/* 요약 제목 */
-#cartPage .summary-card::after {
-  content: "PURCHASE SUMMARY";
-  display: block;
-  margin-bottom: 17px;
-  color: #c39be8;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 1.8px;
-}
-
-/* 요약 항목 */
-#cartPage .summary-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid #a879ff20;
-}
-
-#cartPage .summary-line span {
-  color: #c2b1d8 !important;
-  font-size: 11px;
-}
-
-#cartPage .summary-line strong {
-  color: #f3e6ff !important;
-  font-size: 12px;
-  font-weight: 850;
-}
-
-#cartPage .summary-line:nth-of-type(2) {
-  padding-top: 15px;
-  padding-bottom: 15px;
-}
-
-#cartPage #cartTotalPrice {
-  color: #f4d48f !important;
-  font-size: 20px;
-  font-weight: 950;
-  text-shadow: 0 0 15px #f4d48f30;
-}
-
-/* 추가 안내 */
-#cartPage .summary-caption {
-  margin: 12px 0 17px;
-  color: #a995c1 !important;
-  font-size: 9px;
-  line-height: 1.8;
-}
-
-/* ==========================================
-   주문 버튼
-========================================== */
-
-#cartPage .summary-card .full-btn {
-  width: 100%;
-  min-height: 47px;
-  margin-top: 9px;
-  border-radius: 13px !important;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: .1px;
-
-  transition: .22s ease;
-}
-
-/* 주문 양식 복사 */
-#cartPage #copyCartOrder {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #d2b1f4 !important;
-
-  background:
-    linear-gradient(110deg, #a978d9, #8052b8, #a978d9) !important;
-
-  background-size: 200% 100%;
-  color: #fff !important;
-
-  box-shadow:
-    0 5px 16px #a879ff35,
-    inset 0 1px 0 #ffffff40 !important;
-}
-
-#cartPage #copyCartOrder:hover {
-  background-position: 100% 0;
-  box-shadow: 0 0 22px #b78ae977 !important;
-  transform: translateY(-2px);
-}
-
-/* 오픈채팅 */
-#cartPage .summary-card .dark-btn {
-  border: 1px solid #9871c2 !important;
-  background: linear-gradient(135deg, #493064, #38234f) !important;
-  color: #f0ddff !important;
-  box-shadow: inset 0 1px 0 #ffffff12;
-}
-
-#cartPage .summary-card .dark-btn:hover {
-  border-color: #d1a6ff !important;
-  background: linear-gradient(135deg, #67418d, #493064) !important;
-  box-shadow: 0 0 17px #a879ff44;
-  transform: translateY(-2px);
-}
-
-/* 장바구니 비우기 */
-#cartPage .clear-cart-btn {
-  display: block;
-  margin: 15px auto 0;
-  padding: 7px 13px;
-
-  border: 0 !important;
-  background: transparent !important;
-
-  color: #c5a4e2 !important;
-  font-size: 10px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-
-  transition: .2s ease;
-}
-
-#cartPage .clear-cart-btn:hover {
-  color: #fff !important;
-}
-
-/* ==========================================
-   빈 장바구니
-========================================== */
-
-#cartPage #cartEmpty {
-  position: relative;
-  overflow: hidden;
-
-  padding: 38px 20px !important;
-  border: 1px solid #8963b3 !important;
-  border-radius: 21px !important;
-
-  background:
-    radial-gradient(circle at 50% 0%, #a879ff26, transparent 60%),
-    linear-gradient(145deg, #302044, #1d142b) !important;
-
-  text-align: center;
-}
-
-#cartPage #cartEmpty > span {
-  display: block;
-  margin-bottom: 15px;
-  color: #e8cc91 !important;
-  font-size: 35px;
-  filter: drop-shadow(0 0 12px #c49aff88);
-}
-
-#cartPage #cartEmpty strong {
-  display: block;
-  color: #f5e7ff !important;
-  font-size: 15px;
-  font-weight: 900;
-}
-
-#cartPage #cartEmpty p {
-  margin: 9px 0 20px;
-  color: #bba9d1 !important;
-  font-size: 11px;
-}
-
-#cartPage #cartEmpty .primary-btn {
-  min-height: 43px;
-  padding: 0 20px;
-  border: 1px solid #c9a5ed !important;
-  border-radius: 12px !important;
-  background: linear-gradient(135deg, #a978d9, #8052b8) !important;
-  color: white !important;
-  font-weight: 850;
-}
-
-/* ==========================================
-   반짝임 효과
-========================================== */
-
-@keyframes cartMagicStar {
-  0%, 100% {
-    opacity: .65;
-    transform: rotate(0deg) scale(.9);
-  }
-  50% {
-    opacity: 1;
-    transform: rotate(18deg) scale(1.15);
-  }
-}
-
-/* 모바일 최적화 */
-@media (max-width: 380px) {
-  #cartPage .cart-item {
-    gap: 9px;
-    padding: 12px 9px;
-  }
-
-  #cartPage .cart-item-icon {
-    flex-basis: 40px;
-    width: 40px;
-    height: 40px;
-  }
-
-  #cartPage .cart-item-info strong {
-    font-size: 11px;
-  }
-
-  #cartPage .cart-item-right strong {
-    font-size: 11px;
-  }
-
-  #cartPage .summary-card {
-    padding: 17px 13px !important;
-  }
-}
-
-/* ==================================================
-   JAEYUN SHOP - MAGIC ACADEMY 2.0
-   PREMIUM HOMEPAGE REDESIGN
-================================================== */
-
-/* 메인 전체 */
-#homePage {
-  position: relative;
-  padding-bottom: 35px;
-  isolation: isolate;
-}
-
-#homePage .section {
-  position: relative;
-  margin-top: 34px !important;
-}
-
-/* ==========================================
-   1. HERO MAIN BANNER
-========================================== */
-
-#homePage .hero {
-  position: relative !important;
-  isolation: isolate;
-  overflow: hidden !important;
-
-  padding: 27px 21px 20px !important;
-  border: 1px solid #9870c4 !important;
-  border-radius: 27px !important;
-
-  background:
-    radial-gradient(ellipse at 95% 5%, #a879ff35 0%, transparent 38%),
-    radial-gradient(ellipse at 0% 100%, #633d8b38 0%, transparent 45%),
-    linear-gradient(145deg, #38234f 0%, #21142f 58%, #160e24 100%) !important;
-
-  box-shadow:
-    0 16px 40px #08051045,
-    inset 0 1px 0 #ffffff12,
-    inset 0 0 35px #a879ff0d !important;
-}
-
-/* 배너 내부 장식 */
-#homePage .hero::before {
-  content: "✧";
-  position: absolute;
-  top: 19px;
-  right: 23px;
-  z-index: -1;
-
-  color: #f1d393;
-  font-size: 29px;
-  opacity: .85;
-  text-shadow: 0 0 20px #f1d39388;
-
-  animation: jyHeroStar 4s ease-in-out infinite;
-}
-
-#homePage .hero::after {
-  content: "";
-  position: absolute;
-  top: -100px;
-  right: -110px;
-  z-index: -2;
-
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-
-  background: #a879ff12;
-  filter: blur(35px);
-  pointer-events: none;
-}
-
-@keyframes jyHeroStar {
-  0%, 100% {
-    transform: rotate(0deg) scale(.9);
-    opacity: .65;
-  }
-  50% {
-    transform: rotate(25deg) scale(1.15);
-    opacity: 1;
-  }
-}
-
-/* 상단 작은 문구 */
-#homePage .hero .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  margin-bottom: 20px !important;
-
-  color: #d5b4f5 !important;
-  font-size: 9px !important;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-/* 반짝이는 상태 표시 */
-#homePage .hero .live-dot {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-  background: #e6c4ff !important;
-
-  box-shadow:
-    0 0 0 4px #bd8cff22,
-    0 0 12px #d8aaff !important;
-
-  animation: jyLivePulse 2s ease-in-out infinite;
-}
-
-@keyframes jyLivePulse {
-  0%, 100% {
-    box-shadow: 0 0 0 3px #bd8cff20, 0 0 7px #d8aaff;
-  }
-  50% {
-    box-shadow: 0 0 0 7px #bd8cff0d, 0 0 15px #d8aaff;
-  }
-}
-
-/* 메인 제목 */
-#homePage .hero h1 {
-  position: relative;
-  z-index: 1;
-
-  margin: 0 0 13px !important;
-
-  color: #fff1df !important;
-  font-size: clamp(27px, 7vw, 37px) !important;
-  font-weight: 950 !important;
-  line-height: 1.3 !important;
-  letter-spacing: -1.6px !important;
-
-  text-shadow: 0 3px 20px #00000020;
-}
-
-#homePage .hero h1 span {
-  color: #d8a9f7 !important;
-  text-shadow: 0 0 20px #bd8cff35;
-}
-
-/* 설명 */
-#homePage .hero > p {
-  margin: 0 0 19px !important;
-
-  color: #c7b4dc !important;
-  font-size: 11px !important;
-  line-height: 1.9 !important;
-}
-
-/* 메인 버튼 */
-#homePage .hero .primary-btn {
-  position: relative;
-  overflow: hidden;
-
-  min-height: 45px;
-  padding: 0 19px !important;
-
-  border: 1px solid #d5b1f4 !important;
-  border-radius: 13px !important;
-
-  background:
-    linear-gradient(120deg, #b18ae2, #8256b8) !important;
-
-  color: #fff !important;
-  font-size: 11px !important;
-  font-weight: 900 !important;
-
-  box-shadow:
-    0 6px 20px #a879ff35,
-    inset 0 1px 0 #ffffff55 !important;
-
-  transition: .25s ease;
-}
-
-#homePage .hero .primary-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 25px #a879ff66 !important;
-}
-
-/* ==========================================
-   2. HERO CHARACTER IMAGE
-========================================== */
-
-#homePage .hero-art {
-  position: relative !important;
-  overflow: hidden !important;
-
-  margin-top: 22px !important;
-  width: 100%;
-
-  border: 1px solid #a982ce !important;
-  border-radius: 19px !important;
-
-  background: #261735 !important;
-
-  box-shadow:
-    0 9px 25px #08051040,
-    0 0 0 4px #ffffff06 !important;
-}
-
-#homePage .hero-art img {
-  display: block;
-  width: 100% !important;
-  height: 180px !important;
-
-  object-fit: cover !important;
-  object-position: center 40% !important;
-
-  transition: transform .7s ease;
-}
-
-#homePage .hero-art:hover img {
-  transform: scale(1.035);
-}
-
-#homePage .hero-art-fallback {
-  background: linear-gradient(145deg, #493064, #21142f) !important;
-  color: #f5e4ff !important;
-}
-
-/* ==========================================
-   3. SERVICE SECTION
-========================================== */
-
-#homePage .section-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px;
-
-  margin-bottom: 16px !important;
-}
-
-#homePage .section-heading .eyebrow {
-  display: block;
-  margin-bottom: 8px;
-
-  color: #c49bea !important;
-  font-size: 9px !important;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-#homePage .section-heading h2 {
-  margin: 0 !important;
-
-  color: #fff0dc !important;
-  font-size: 19px !important;
-  font-weight: 950 !important;
-  letter-spacing: -.7px;
-}
-
-#homePage .section-heading .text-btn {
-  flex-shrink: 0;
-
-  color: #f0c985 !important;
-  font-size: 10px !important;
-  font-weight: 850;
-
-  transition: .2s ease;
-}
-
-#homePage .section-heading .text-btn:hover {
-  color: #fff0c8 !important;
-  transform: translateX(3px);
-}
-
-/* 서비스 카드 그리드 */
-#homePage .category-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 11px !important;
-}
-
-/* 개별 서비스 카드 */
-#homePage .category-card {
-  position: relative;
-  overflow: hidden;
-
-  min-height: 125px;
-  padding: 15px 13px !important;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 7px;
-
-  text-align: left !important;
-
-  border: 1px solid #76539e !important;
-  border-radius: 18px !important;
-
-  background:
-    radial-gradient(circle at 100% 0%, #a879ff20, transparent 48%),
-    linear-gradient(145deg, #302044, #1d142b) !important;
-
-  box-shadow:
-    0 6px 20px #08051024,
-    inset 0 1px 0 #ffffff0a !important;
-
-  transition: transform .25s ease,
-              border-color .25s ease,
-              box-shadow .25s ease !important;
-}
-
-/* 카드 모서리 별빛 */
-#homePage .category-card::after {
-  content: "✦";
-  position: absolute;
-  top: 11px;
-  right: 12px;
-
-  color: #c59be8;
-  font-size: 11px;
-  opacity: .6;
-}
-
-/* 서비스 아이콘 */
-#homePage .category-icon {
-  width: 37px !important;
-  height: 37px !important;
-
-  display: grid;
-  place-items: center;
-
-  margin-bottom: 5px;
-
-  border: 1px solid #a47acb !important;
-  border-radius: 12px !important;
-
-  background:
-    radial-gradient(circle at 30% 20%, #d2a9ff55, transparent 65%),
-    #38244e !important;
-
-  color: #f2d69c !important;
-  font-size: 17px !important;
-
-  box-shadow:
-    0 0 14px #a879ff20,
-    inset 0 1px 0 #ffffff18 !important;
-}
-
-/* 서비스명 */
-#homePage .category-card strong {
-  color: #f8eaff !important;
-  font-size: 12px !important;
-  font-weight: 900 !important;
-  letter-spacing: -.2px;
-}
-
-/* 서비스 설명 */
-#homePage .category-card small {
-  color: #bba9d1 !important;
-  font-size: 9px !important;
-}
-
-/* 카드 호버 */
-#homePage .category-card:hover {
-  transform: translateY(-4px);
-
-  border-color: #c49bea !important;
-
-  box-shadow:
-    0 10px 25px #a879ff25,
-    0 0 15px #a879ff18,
-    inset 0 0 18px #c49aff0c !important;
-}
-
-#homePage .category-card:active {
-  transform: scale(.98);
-}
-
-/* ==========================================
-   4. PROMOTION BANNER
-========================================== */
-
-#homePage .promo-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-
-  margin-top: 32px !important;
-  padding: 23px 20px !important;
-
-  border: 1px solid #a27acb !important;
-  border-radius: 21px !important;
-
-  background:
-    radial-gradient(circle at 100% 0%, #d3a1ff35, transparent 48%),
-    radial-gradient(circle at 0% 100%, #65408e40, transparent 55%),
-    linear-gradient(135deg, #39234f, #1b112a) !important;
-
-  box-shadow:
-    0 10px 30px #08051030,
-    inset 0 1px 0 #ffffff12 !important;
-}
-
-#homePage .promo-card .eyebrow {
-  color: #d2b0f2 !important;
-  font-size: 9px !important;
-  letter-spacing: 2px;
-}
-
-#homePage .promo-card h2 {
-  position: relative;
-  z-index: 1;
-
-  margin: 12px 0 9px !important;
-
-  color: #fff0d8 !important;
-  font-size: 21px !important;
-  font-weight: 950 !important;
-  line-height: 1.4;
-  letter-spacing: -.7px;
-}
-
-#homePage .promo-card p {
-  color: #c4b0d8 !important;
-  font-size: 10px !important;
-  line-height: 1.7;
-}
-
-#homePage .promo-card .dark-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 40px;
-  margin-top: 9px;
-  padding: 0 15px !important;
-
-  border: 1px solid #b58bd8 !important;
-  border-radius: 11px !important;
-
-  background: linear-gradient(135deg, #704a98, #493064) !important;
-  color: #fff0dc !important;
-
-  font-size: 10px !important;
-  font-weight: 900;
-
-  box-shadow: 0 5px 15px #08051030 !important;
-}
-
-#homePage .promo-mark {
-  position: absolute;
-  right: 10px;
-  bottom: -22px;
-  z-index: -1;
-
-  color: #ffffff0b !important;
-  font-size: 125px !important;
-  font-weight: 950;
-  font-style: italic;
-  line-height: 1;
-}
-
-/* ==========================================
-   5. POPULAR PRODUCTS
-========================================== */
-
-#homePage #homeProducts {
-  margin-top: 15px;
-  gap: 12px !important;
-}
-
-#homePage #homeProducts .product-card {
-  overflow: hidden;
-
-  border: 1px solid #76539e !important;
-  border-radius: 17px !important;
-
-  background:
-    radial-gradient(circle at 100% 0%, #a879ff18, transparent 50%),
-    linear-gradient(145deg, #302044, #1d142b) !important;
-
-  box-shadow: 0 7px 20px #08051024 !important;
-
-  transition: .25s ease;
-}
-
-#homePage #homeProducts .product-card:hover {
-  transform: translateY(-3px);
-  border-color: #bd94e5 !important;
-  box-shadow: 0 10px 25px #a879ff25 !important;
-}
-
-#homePage #homeProducts .product-info h3,
-#homePage #homeProducts .product-name {
-  color: #fff0dc !important;
-}
-
-#homePage #homeProducts .product-description {
-  color: #bba9d1 !important;
-}
-
-#homePage #homeProducts .product-price {
-  color: #f1d18e !important;
-}
-
-/* ==========================================
-   6. MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 600px) {
-  #homePage .hero {
-    padding: 23px 17px 17px !important;
-    border-radius: 23px !important;
-  }
-
-  #homePage .hero h1 {
-    font-size: clamp(26px, 7.2vw, 33px) !important;
-  }
-
-  #homePage .hero-art img {
-    height: 165px !important;
-  }
-
-  #homePage .section {
-    margin-top: 29px !important;
-  }
-
-  #homePage .category-grid {
-    gap: 9px !important;
-  }
-
-  #homePage .category-card {
-    min-height: 119px;
-    padding: 13px 11px !important;
-  }
-
-  #homePage .promo-card {
-    margin-top: 27px !important;
-    padding: 20px 16px !important;
-  }
-}
-
-@media (max-width: 360px) {
-  #homePage .hero {
-    padding: 20px 14px 15px !important;
-  }
-
-  #homePage .hero-art img {
-    height: 145px !important;
-  }
-
-  #homePage .category-card {
-    min-height: 112px;
-    padding: 11px 9px !important;
-  }
-
-  #homePage .category-card strong {
-    font-size: 11px !important;
-  }
-}
-
-
-/* GIF STYLE VIDEO BANNER */
-
-.magic-video-banner {
-  position: relative;
-  width: 100%;
-  height: 88px;
-  margin: 0 0 17px;
-
-  overflow: hidden;
-  border: 1px solid #966cc1;
-  border-radius: 15px;
-
-  background: #1b1029;
-  box-shadow:
-    0 5px 20px #08051035,
-    0 0 13px #a879ff20;
-}
-
-.magic-banner-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  object-position: center;
-
-  border: 0;
-  outline: 0;
-  pointer-events: none;
-}
-
-/* 브라우저 기본 컨트롤 제거 */
-.magic-banner-video::-webkit-media-controls {
-  display: none !important;
-}
-
-.magic-banner-video::-webkit-media-controls-panel {
-  display: none !important;
-}
-
-.magic-banner-video::-webkit-media-controls-play-button {
-  display: none !important;
-}
-
-.magic-banner-video::-webkit-media-controls-start-playback-button {
-  display: none !important;
-}
-
-@media (max-width: 600px) {
-  .magic-video-banner {
-    height: 88px;
-  }
-}
-
-/* =====================================
-   MAGIC ACADEMY BGM CONTROL
-===================================== */
-
-.side-bgm-panel {
-  width: 100%;
-  padding: 12px 9px 9px;
-  margin-top: 5px;
-
-  border-top: 1px solid #9c75c855;
-
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-
-  transition: .25s ease;
-}
-
-.side-nav.collapsed .side-bgm-panel {
-  display: none;
-}
-
-.side-bgm-title {
-  color: #d5b3f4;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-.side-bgm-title span {
-  color: #f2d28e;
-  font-size: 12px;
-}
-
-.bgm-toggle {
-  width: 100%;
-  min-height: 31px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-
-  border: 1px solid #a982ce !important;
-  border-radius: 9px !important;
-
-  background: linear-gradient(135deg,#754c9d,#493064) !important;
-  color: #fff0dc !important;
-
-  font-size: 9px;
-  font-weight: 850;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.bgm-volume-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  color: #cbb7df;
-  font-size: 9px;
-}
-
-.bgm-volume-row strong {
-  color: #f1d28e;
-  font-size: 10px;
-}
-
-#bgmVolume {
-  width: 100%;
-  height: 4px;
-  margin: 3px 0;
-
-  accent-color: #c49bea;
-  cursor: pointer;
-}
-
-.bgm-track-name {
-  color: #a98bc9;
-  font-size: 7px;
-  letter-spacing: 1px;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.bgm-toggle:hover {
-  border-color: #e1c2ff !important;
-  box-shadow: 0 0 12px #a879ff55;
-}
-
-@media (max-width: 600px) {
-  .side-bgm-panel {
-    padding-left: 7px;
-    padding-right: 7px;
-  }
-}
-
-/* =================================
-   BGM 사이드 메뉴 너비 수정
-================================= */
-
-/* 메뉴가 펼쳐졌을 때 */
-.side-nav:not(.collapsed) {
-  width: 145px !important;
-  padding: 10px !important;
-  overflow: visible !important;
-}
-
-/* 음악 조절 영역 */
-.side-bgm-panel {
-  width: 100% !important;
-  min-width: 0 !important;
-  padding: 12px 7px 9px !important;
-  box-sizing: border-box !important;
-  overflow: visible !important;
-}
-
-/* 음악 버튼 */
-.bgm-toggle {
-  width: 100% !important;
-  min-height: 34px !important;
-  white-space: nowrap !important;
-}
-
-/* 볼륨 슬라이더 */
-#bgmVolume {
-  display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
-
-/* 데스크톱 메뉴 위치 */
-@media (min-width: 601px) {
-  .side-nav:not(.collapsed) {
-    right: max(0px, calc((100vw - 480px) / 2 - 145px)) !important;
-  }
-}
-
-</style>
-
-<!-- 2027 수능 기념 이벤트 팝업 -->
-<style>
-#jy-exam-popup {
-  position: fixed;
-  inset: 0;
-  z-index: 1000000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(53, 71, 91, .48);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-#jy-exam-popup.open {
-  display: flex;
-  animation: examFade .25s ease;
-}
-
-@keyframes examFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.jy-exam-card {
-  position: relative;
-  width: 100%;
-  max-width: 390px;
-  padding: 27px 22px 23px;
-  overflow: hidden;
-  text-align: center;
-  border-radius: 28px;
-  border: 1px solid #e3eaf4;
-  background: linear-gradient(145deg, #fff, #f1f8fc 65%, #fbedf4);
-  box-shadow: 0 25px 70px rgba(48, 76, 110, .22);
-  animation: examUp .35s ease;
-}
-
-@keyframes examUp {
-  from { transform: translateY(20px) scale(.96); }
-  to { transform: translateY(0) scale(1); }
-}
-
-.jy-exam-close {
-  position: absolute;
-  top: 13px;
-  right: 14px;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  background: #eaf3f9;
-  color: #7795aa;
-  font-size: 21px;
-  cursor: pointer;
-}
-
-.jy-exam-label {
-  display: inline-block;
-  padding: 7px 13px;
-  border-radius: 30px;
-  color: #78aeca;
-  background: #eaf6fb;
-  border: 1px solid #d9ebf4;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.jy-exam-card h2 {
-  margin: 17px 0 9px;
-  color: #52677e;
-  font-size: 23px;
-  font-weight: 850;
-  letter-spacing: -1px;
-  line-height: 1.4;
-}
-
-.jy-exam-card h2 span {
-  color: #d995b7;
-}
-
-.jy-exam-desc {
-  margin: 0 0 17px;
-  color: #91a4b5;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.jy-exam-image {
-  width: 100%;
-  height: 190px;
-  display: block;
-  object-fit: cover;
-  border-radius: 19px;
-  border: 1px solid #e2eaf1;
-  background: linear-gradient(135deg, #e8f5fb, #f9eaf2);
-}
-
-.jy-exam-discount {
-  margin-top: 17px;
-  padding: 17px 12px;
-  border-radius: 19px;
-  background: linear-gradient(120deg, #f9eaf2, #e9f5fb);
-  border: 1px solid #ebdfea;
-}
-
-.jy-exam-discount small {
-  display: block;
-  margin-bottom: 7px;
-  color: #bd8ba7;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.jy-exam-discount strong {
-  display: block;
-  color: #607b94;
-  font-size: 19px;
-  font-weight: 850;
-  letter-spacing: -.7px;
-  line-height: 1.5;
-}
-
-.jy-exam-discount p {
-  margin: 5px 0 0;
-  color: #91a4b5;
-  font-size: 11px;
-}
-
-.jy-exam-confirm {
-  width: 100%;
-  margin-top: 17px;
-  padding: 14px;
-  border: 0;
-  border-radius: 15px;
-  background: linear-gradient(110deg, #91cce3, #c2b5e8);
-  color: white;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 6px 15px rgba(145,177,215,.2);
-}
-
-.jy-exam-footer {
-  margin-top: 13px;
-  color: #a4b3c1;
-  font-size: 10px;
-}
-
-@media(max-width: 400px) {
-  .jy-exam-card {
-    padding: 25px 17px 20px;
-  }
-
-  .jy-exam-card h2 {
-    font-size: 21px;
-  }
-
-  .jy-exam-image {
-    height: 165px;
-  }
-}
-</style>
-
-<div id="jy-exam-popup">
-  <div class="jy-exam-card">
-
-    <button class="jy-exam-close" id="jyExamClose">×</button>
-
-    <span class="jy-exam-label">
-      JAEYUN SHOP SPECIAL EVENT
-    </span>
-
-    <h2>
-      11월 일정표<br>
-      <span>재윤샵 휴무 안내</span> 
-    </h2>
-
-    <p class="jy-exam-desc">
-      12 13 14일은 재윤샵 정기 휴일입니다.<br>
-      이 날엔 모든 문의를 받지 않습니다.
-    </p>
-
-    <!-- 이미지 파일을 exam-2027.jpg 이름으로 업로드 -->
-    <img
-      class="jy-exam-image"
-      src="달력수정.png"
-      alt="2027 수능 응원 이벤트"
-    >
-
-    <div class="jy-exam-discount">
-      <small></small>
-      <strong>
-        <br>
-        
-      </strong>
-      <p></p>
-    </div>
-
-    <button class="jy-exam-confirm" id="jyExamConfirm">
-      확인했어요 
-    </button>
-
-    <div class="jy-exam-footer">
-      © 2026 JAEYUN SHOP. ALL RIGHTS RESERVED.
-    </div>
-
-  </div>
-</div>
-
-<script>
-(() => {
-  const examPopup = document.getElementById("jy-exam-popup");
-  const noticeModal = document.getElementById("noticeModal");
-
-  if (!examPopup || !noticeModal) {
-    console.error("팝업 요소를 찾을 수 없습니다.");
-    return;
-  }
-
-  let shown = false;
-
-  function showExamPopup() {
-    if (shown) return;
-    shown = true;
-    examPopup.classList.add("open");
-  }
-
-  // 기존 공지 팝업이 닫히는지 감지
-  const observer = new MutationObserver(() => {
-    if (noticeModal.hidden) {
-      observer.disconnect();
-      setTimeout(showExamPopup, 350);
-    }
-  });
-
-  observer.observe(noticeModal, {
-    attributes: true,
-    attributeFilter: ["hidden", "style", "class"]
-  });
-
-  // 기존 공지 팝업이 처음부터 닫혀 있는 경우도 처리
-  if (noticeModal.hidden) {
-    setTimeout(showExamPopup, 500);
-  }
-
-  // 수능 팝업 닫기
-  function closeExamPopup() {
-    examPopup.classList.remove("open");
-  }
-
-  document.getElementById("jyExamClose")
-    ?.addEventListener("click", closeExamPopup);
-
-  document.getElementById("jyExamConfirm")
-    ?.addEventListener("click", closeExamPopup);
-
-  examPopup.addEventListener("click", event => {
-    if (event.target === examPopup) closeExamPopup();
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeExamPopup();
-  });
-})();
-</script>
-<style>
-</style>
-
-<style>
-/* 재윤샵 가격표만 휴무 처리 */
-body.shop-closed #pricePage #productList .product-card {
-  filter: grayscale(1) !important;
-  opacity: .65 !important;
-  position: relative;
-}
-
-body.shop-closed #pricePage #productList .product-card::after {
-  content: "🔒 재윤샵 휴무중";
-  position: absolute;
-  top: 12px;
-  right: 10px;
-  z-index: 10;
-  background: #454545;
-  color: white;
-  padding: 9px 12px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 800;
-  pointer-events: none;
-}
-
-body.shop-closed #pricePage #productList .add-cart-btn {
-  filter: grayscale(1);
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-#jaeyun-closed-toast {
-  position: fixed;
-  z-index: 999999;
-  bottom: 100px;
-  left: 50%;
-  transform: translate(-50%, 15px);
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: #343434;
-  color: white;
-  font-size: 13px;
-  font-weight: 800;
-  opacity: 0;
-  visibility: hidden;
-  transition: .2s;
-  text-align: center;
-  width: max-content;
-  max-width: 90%;
-}
-
-#jaeyun-closed-toast.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
-</style>
-
-<script>
-(() => {
-  
-const SHOP_CLOSED = false;
-
-  if (!SHOP_CLOSED) return;
-
-  document.body.classList.add("shop-closed");
-
-  const MESSAGE =
-    "재윤샵 휴무 중엔 이용할 수 없는 서비스입니다.";
-
-  const toast = document.createElement("div");
-  toast.id = "jaeyun-closed-toast";
-  toast.textContent = MESSAGE;
-  document.body.appendChild(toast);
-
-  let timer;
-
-  function showClosedMessage() {
-    toast.classList.add("show");
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 2500);
-  }
-
-  // 가격표 안의 장바구니 버튼만 차단
-  document.addEventListener("click", event => {
-    const addButton = event.target.closest(
-      "#pricePage #productList .add-cart-btn"
-    );
-
-    if (addButton) {
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      showClosedMessage();
-      return;
-    }
-
-    // 주문 양식 복사만 차단
-    const copyButton = event.target.closest("#copyCartOrder");
-
-    if (copyButton) {
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      showClosedMessage();
-    }
-  }, true);
-
-  console.log("JAEYUN SHOP: 가격표 휴무 모드");
-})();
-</script>
-
-<script>
-(() => {
-  const nav = document.getElementById("sideNav");
-  const toggle = document.getElementById("sideNavToggle");
-  const arrow = document.getElementById("sideNavArrow");
-
-  if (!nav || !toggle || !arrow) return;
-
-  toggle.addEventListener("click", () => {
-    const collapsed = nav.classList.toggle("collapsed");
-
-    arrow.textContent = collapsed ? "❮" : "❯";
-    toggle.setAttribute("aria-expanded", String(!collapsed));
-    toggle.setAttribute(
-      "aria-label",
-      collapsed ? "메뉴 펼치기" : "메뉴 접기"
-    );
-  });
-})();
-</script>
-
-<style>
-/* ==========================================
-   JAEYUN SHOP MAGIC ACADEMY FINAL FIX
-   재고 위젯 + 상품 버튼 정렬
-========================================== */
-
-/* 클랜 미네랄 재고 위젯 */
-#clan-stock-widget {
-  display: block;
-  position: relative;
-  isolation: isolate;
-  width: 100% !important;
-  margin: 22px 0 !important;
-  padding: 19px !important;
-  overflow: hidden !important;
-  box-sizing: border-box !important;
-
-  color: #f4eaff !important;
-  background:
-    radial-gradient(circle at 95% 0%, #a879ff35, transparent 40%),
-    linear-gradient(145deg, #30204b, #17102d 75%) !important;
-
-  border: 1px solid #a77bdf !important;
-  border-radius: 18px !important;
-
-  box-shadow:
-    0 0 15px #a879ff30,
-    inset 0 0 25px #a879ff12 !important;
-}
-
-#clan-stock-widget[hidden] {
-  display: none !important;
-}
-
-#clan-stock-widget * {
-  box-sizing: border-box !important;
-}
-
-/* 상단 제목 */
-#clan-stock-widget .cs-head {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: flex-start !important;
-  gap: 10px !important;
-  margin-bottom: 18px !important;
-}
-
-#clan-stock-widget .cs-eyebrow {
-  display: block !important;
-  color: #d0aaff !important;
-  font-size: 9px !important;
-  font-weight: 900 !important;
-  letter-spacing: 2px !important;
-  margin-bottom: 7px !important;
-}
-
-#clan-stock-widget .cs-title {
-  color: #f4eaff !important;
-  font-size: 20px !important;
-  font-weight: 900 !important;
-  margin: 0 !important;
-  text-shadow: 0 0 12px #bd8aff66 !important;
-}
-
-#clan-stock-widget .cs-subtitle {
-  color: #c1afd9 !important;
-  font-size: 11px !important;
-  margin-top: 7px !important;
-}
-
-#clan-stock-widget .cs-badge {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  padding: 7px 10px !important;
-  color: #ead8ff !important;
-  background: #8b61bd35 !important;
-  border: 1px solid #a77bdf !important;
-  border-radius: 30px !important;
-  font-size: 10px !important;
-  white-space: nowrap !important;
-}
-
-#clan-stock-widget .cs-badge i {
-  background: #a9ffc7 !important;
-  box-shadow: 0 0 8px #75ffad !important;
-}
-
-/* 재고 메인 박스 */
-#clan-stock-widget .cs-panel {
-  display: flex !important;
-  align-items: center !important;
-  gap: 13px !important;
-  padding: 15px !important;
-
-  background: linear-gradient(135deg, #56377955, #211536) !important;
-  border: 1px solid #76569f !important;
-  border-radius: 14px !important;
-}
-
-#clan-stock-widget .cs-gem {
-  display: grid !important;
-  place-items: center !important;
-  flex: 0 0 45px !important;
-  width: 45px !important;
-  height: 45px !important;
-  font-size: 25px !important;
-  background: #a879ff20 !important;
-  border: 1px solid #a77bdf !important;
-  border-radius: 13px !important;
-  box-shadow: 0 0 15px #a879ff35 !important;
-}
-
-#clan-stock-widget .cs-data {
-  flex: 1 !important;
-  min-width: 0 !important;
-}
-
-#clan-stock-widget .cs-label {
-  color: #c5b2df !important;
-  font-size: 10px !important;
-}
-
-#clan-stock-widget .cs-number {
-  display: flex !important;
-  align-items: baseline !important;
-  gap: 6px !important;
-  flex-wrap: wrap !important;
-  margin: 4px 0 10px !important;
-}
-
-#clan-stock-widget .cs-number strong {
-  color: #f1d4ff !important;
-  font-size: 25px !important;
-  font-weight: 950 !important;
-  text-shadow: 0 0 10px #b77aff88 !important;
-}
-
-#clan-stock-widget .cs-number span {
-  color: #d1bde9 !important;
-  font-size: 11px !important;
-}
-
-#clan-stock-widget .cs-track {
-  height: 8px !important;
-  overflow: hidden !important;
-  background: #100b20 !important;
-  border: 1px solid #654887 !important;
-  border-radius: 20px !important;
-}
-
-#clan-stock-widget .cs-fill {
-  height: 100% !important;
-  border-radius: 20px !important;
-  background: linear-gradient(90deg, #8757c9, #d8b5ff) !important;
-  box-shadow: 0 0 12px #c39aff !important;
-}
-
-#clan-stock-widget .cs-meta {
-  display: flex !important;
-  justify-content: space-between !important;
-  flex-wrap: wrap !important;
-  gap: 5px !important;
-  margin-top: 8px !important;
-  color: #b9a7d3 !important;
-  font-size: 9px !important;
-}
-
-/* 하단 상태 박스 */
-#clan-stock-widget .cs-cards {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 9px !important;
-  margin-top: 12px !important;
-}
-
-#clan-stock-widget .cs-mini {
-  padding: 12px !important;
-  min-width: 0 !important;
-  background: #302044 !important;
-  border: 1px solid #76569f !important;
-  border-radius: 12px !important;
-}
-
-#clan-stock-widget .cs-mini span {
-  display: block !important;
-  color: #b9a6d5 !important;
-  font-size: 10px !important;
-  margin-bottom: 5px !important;
-}
-
-#clan-stock-widget .cs-mini strong {
-  color: #f1dfff !important;
-  font-size: 12px !important;
-  font-weight: 850 !important;
-}
-
-#clan-stock-widget .cs-note {
-  margin: 13px 0 0 !important;
-  padding: 11px !important;
-  color: #c0aed9 !important;
-  background: #100b20 !important;
-  border-left: 2px solid #b78be7 !important;
-  border-radius: 5px !important;
-  font-size: 10px !important;
-  line-height: 1.7 !important;
-}
-
-/* ==========================================
-   상품 가격표 장바구니 버튼 하단 정렬
-========================================== */
-
-/* 가격표와 홈 상품 카드 */
-#pricePage #productList .product-card,
-#homePage #homeProducts .product-card {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  box-sizing: border-box !important;
-}
-
-/* 이미지 영역 */
-#pricePage #productList .product-image,
-#homePage #homeProducts .product-image {
-  flex: 0 0 145px !important;
-  height: 145px !important;
-  min-height: 145px !important;
-}
-
-/* 상품 정보 영역 */
-#pricePage #productList .product-info,
-#homePage #homeProducts .product-info {
-  display: flex !important;
-  flex-direction: column !important;
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  width: 100% !important;
-}
-
-/* 상품명 높이 통일 */
-#pricePage #productList .product-info h3,
-#homePage #homeProducts .product-info h3 {
-  min-height: 34px !important;
-}
-
-/* 설명 영역 */
-#pricePage #productList .product-description-row,
-#homePage #homeProducts .product-description-row {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 5px !important;
-  width: 100% !important;
-}
-
-/* 가격 */
-#pricePage #productList .product-price,
-#homePage #homeProducts .product-price {
-  margin-top: 9px !important;
-  margin-bottom: 10px !important;
-}
-
-/* 버튼 영역을 맨 아래로 */
-#pricePage #productList .product-buttons,
-#homePage #homeProducts .product-buttons {
-  display: grid !important;
-  width: 100% !important;
-  margin-top: auto !important;
-  padding-top: 8px !important;
-}
-
-/* 버튼 */
-#pricePage #productList .add-cart-btn,
-#homePage #homeProducts .add-cart-btn {
-  display: block !important;
-  width: 100% !important;
-  min-height: 39px !important;
-  margin: 0 !important;
-  box-sizing: border-box !important;
-}
-
-/* 모바일 */
-@media (max-width: 480px) {
-  #clan-stock-widget {
-    padding: 14px !important;
-  }
-
-  #clan-stock-widget .cs-panel {
-    padding: 11px !important;
-    gap: 9px !important;
-  }
-
-  #clan-stock-widget .cs-number strong {
-    font-size: 22px !important;
-  }
-}
-</style>
-</body>
-</html>
-
-<style>
-/* 마감 시간 위치 변경 */
-#pricePage .product-description-row {
-  display: flex !important;
-  align-items: stretch !important;
-  justify-content: space-between !important;
-  width: 100% !important;
-  gap: 5px !important;
-}
-
-#pricePage .product-description-row .product-description {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-}
-
-#pricePage .product-description-row .product-deadline {
-  align-self: flex-end !important;
-  flex-shrink: 0 !important;
-  margin-left: auto !important;
-  margin-bottom: 2px !important;
-  transform: translateY(2px) !important;
-  color: #ff858f !important;
-  font-size: 9px !important;
-  font-weight: 700 !important;
-  white-space: nowrap !important;
-  text-shadow: 0 0 5px #ff5555, 0 0 10px #ff3333 !important;
-}
-</style>
-
-<style>
-/* 카테고리 박스에는 마감 시간만 표시 */
-#pricePage .product-card .product-category {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  width: 100% !important;
-  min-height: 27px !important;
-  padding: 5px 9px !important;
-  box-sizing: border-box !important;
-}
-
-/* 마감 시간 네온 글씨 */
-#pricePage .product-card .product-deadline {
-  display: inline-block !important;
-  color: #ff858f !important;
-  font-size: 9px !important;
-  font-weight: 800 !important;
-  white-space: nowrap !important;
-  text-shadow:
-    0 0 4px #ff5555,
-    0 0 9px #ff3333 !important;
-}
-
-/* 설명 옆에 있던 기존 마감 표시 제거 */
-#pricePage .product-description-row .product-deadline {
-  display: none !important;
-}
-</style>
-
-<style>
-/* 2027 수능 할인 팝업 제거 */
-#jy-exam-popup {
-  display: none !important;
-}
-</style>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </body>
 </html>
