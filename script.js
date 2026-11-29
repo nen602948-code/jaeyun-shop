@@ -119,7 +119,7 @@ const products = [
   category: "마법고",
   icon: "✨",
   image: "흑흑룡사무엘.png",
-  price: 5000,
+  price: 3000,
   description: "흑룡 사무엘 추가컨텐츠",
   options: [
     {
@@ -250,7 +250,7 @@ const products = [
 },
 {
   id: 8,
-  name: "마법고 룬 100만",
+  name: "현재 임시 중단한 서비스 입니다.",
   category: "마법고",
   icon: "✨",
   image: "마법고 룬 100만.png",
@@ -273,7 +273,7 @@ const products = [
 },
 {
   id: 9,
-  name: "마법고 룬 500만",
+  name: "현재 임시 중단한 서비스 입니다.",
   category: "마법고",
   icon: "✨",
   image: "룬작500만.png",
@@ -296,7 +296,7 @@ const products = [
 },
 {
   id: 10,
-  name: "마법고 룬 1000만",
+  name: "현재 임시 중단한 서비스 입니다.",
   category: "마법고",
   icon: "✨",
   image: "룬작천만.png",
