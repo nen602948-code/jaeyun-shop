@@ -2447,3 +2447,169 @@ button:focus-visible, input:focus-visible {
     font-size: 12px !important;
   }
 }
+
+/* =========================================
+   JAEYUN SHOP - SHUTDOWN NOTICE FINAL FIX
+   공지 팝업 최종 스타일
+========================================= */
+
+/* 팝업 배경 */
+.shutdown-notice-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 20000 !important;
+
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  padding: 18px !important;
+  box-sizing: border-box !important;
+
+  background: rgba(10, 10, 18, .76) !important;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* 팝업 열림 */
+.shutdown-notice-overlay.show {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 공지창 */
+.shutdown-notice-modal {
+  display: flex !important;
+  flex-direction: column !important;
+
+  width: 100% !important;
+  max-width: 390px !important;
+  max-height: 82vh !important;
+  max-height: 82dvh !important;
+
+  margin: auto !important;
+  padding: 23px 20px !important;
+  box-sizing: border-box !important;
+
+  overflow: hidden !important;
+
+  border: 1px solid rgba(255,255,255,.6) !important;
+  border-radius: 22px !important;
+
+  background: #fff !important;
+  color: #191920 !important;
+
+  transform: translateY(15px) scale(.97);
+  opacity: 0;
+
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    opacity .25s ease !important;
+}
+
+/* 팝업 등장 애니메이션 */
+.shutdown-notice-overlay.show .shutdown-notice-modal {
+  transform: translateY(0) scale(1) !important;
+  opacity: 1 !important;
+}
+
+/* 상단 영역 */
+.shutdown-notice-top {
+  flex-shrink: 0 !important;
+}
+
+/* 공지 아이콘 */
+.shutdown-notice-icon {
+  flex-shrink: 0 !important;
+}
+
+/* 제목 */
+.shutdown-notice-modal h2 {
+  flex-shrink: 0 !important;
+}
+
+/* 날짜 */
+.shutdown-notice-date {
+  flex-shrink: 0 !important;
+}
+
+/* 공지 내용만 스크롤 */
+.shutdown-notice-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: 42vh !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+
+  margin-top: 18px !important;
+  padding: 17px !important;
+
+  box-sizing: border-box !important;
+
+  border: 1px solid #ededf2 !important;
+  border-radius: 13px !important;
+
+  background: #fafafd !important;
+
+  color: #555 !important;
+  font-size: 13px !important;
+  line-height: 1.9 !important;
+  text-align: left !important;
+  white-space: pre-line !important;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 확인 버튼 */
+.shutdown-notice-confirm {
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  min-height: 48px !important;
+
+  margin-top: 16px !important;
+
+  border-radius: 11px !important;
+  background: #7866e8 !important;
+  color: #fff !important;
+
+  font-size: 13px !important;
+  font-weight: 900 !important;
+
+  transition: .2s ease !important;
+}
+
+.shutdown-notice-confirm:active {
+  transform: scale(.97);
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .shutdown-notice-overlay {
+    padding: 15px !important;
+  }
+
+  .shutdown-notice-modal {
+    max-width: 100% !important;
+    max-height: 84vh !important;
+    max-height: 84dvh !important;
+    padding: 21px 17px !important;
+  }
+
+  .shutdown-notice-content {
+    max-height: 45vh !important;
+    font-size: 12px !important;
+  }
+}
+
+/* 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .shutdown-notice-modal {
+    transition: none !important;
+  }
+}
