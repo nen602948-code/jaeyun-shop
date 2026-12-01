@@ -1970,3 +1970,311 @@ button:focus-visible, input:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+/* =========================================
+   JAEYUN SHOP SHUTDOWN NOTICE
+========================================= */
+
+.shutdown-notice-banner {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 13px;
+  padding: 0 15px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 1px solid #e7e2ff;
+  border-radius: 13px;
+
+  background: linear-gradient(100deg, #f5f2ff, #ffffff);
+  text-align: left;
+  cursor: pointer;
+
+  transition: .25s ease;
+}
+
+.shutdown-notice-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(120,102,232,.10);
+}
+
+.shutdown-notice-badge {
+  padding: 6px 8px;
+  border-radius: 6px;
+
+  background: #7866e8;
+  color: white;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.shutdown-notice-title {
+  flex: 1;
+  color: #292633;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.shutdown-notice-arrow {
+  color: #7866e8;
+  font-size: 23px;
+}
+
+/* 팝업 배경 */
+
+.shutdown-notice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(13,13,20,.68);
+  backdrop-filter: blur(8px);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s ease;
+}
+
+.shutdown-notice-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 공지 팝업 */
+
+.shutdown-notice-modal {
+  width: 100%;
+  max-width: 380px;
+  max-height: 85vh;
+  overflow-y: auto;
+
+  padding: 25px 23px 22px;
+
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 22px;
+
+  background: white;
+
+  transform: translateY(20px) scale(.97);
+  transition: .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.shutdown-notice-overlay.show .shutdown-notice-modal {
+  transform: translateY(0) scale(1);
+}
+
+.shutdown-notice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shutdown-notice-label {
+  color: #7866e8;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.shutdown-notice-close {
+  width: 32px;
+  height: 32px;
+
+  border-radius: 9px;
+  background: #f3f3f6;
+  color: #555;
+
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.shutdown-notice-icon {
+  width: 53px;
+  height: 53px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 22px auto 15px;
+
+  border-radius: 16px;
+  background: #f0efff;
+
+  font-size: 25px;
+}
+
+.shutdown-notice-modal h2 {
+  color: #191920;
+  font-size: 20px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -.7px;
+}
+
+.shutdown-notice-date {
+  margin-top: 9px;
+
+  color: #999;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* 공지 본문 */
+
+.shutdown-notice-content {
+  margin-top: 22px;
+  padding: 19px;
+
+  border: 1px solid #ededf2;
+  border-radius: 13px;
+
+  background: #fafafd;
+
+  color: #666;
+  font-size: 12px;
+  line-height: 1.9;
+
+  white-space: pre-line;
+}
+
+.shutdown-notice-content p + p {
+  margin-top: 13px;
+}
+
+.shutdown-notice-confirm {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 20px;
+
+  border-radius: 11px;
+  background: #7866e8;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  cursor: pointer;
+  transition: .2s;
+}
+
+.shutdown-notice-confirm:hover {
+  background: #6552d4;
+}
+
+.shutdown-notice-confirm:active {
+  transform: scale(.97);
+}
+/* JAEYUN SHOP 공지 배너 화면 폭 수정 */
+.shutdown-notice-banner {
+  display: flex !important;
+  width: calc(100% - 40px) !important;
+  max-width: 480px !important;
+  margin: 13px auto 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* =========================================
+   JAEYUN SHOP - IMPORTANT SHUTDOWN NOTICE
+========================================= */
+
+.shutdown-notice-banner {
+  position: relative !important;
+  width: calc(100% - 40px) !important;
+  max-width: 480px !important;
+  min-height: 72px !important;
+  margin: 13px auto 0 !important;
+  padding: 12px 15px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+
+  border: 1px solid #d9d0ff !important;
+  border-radius: 16px !important;
+
+  background: linear-gradient(
+    110deg,
+    #eeeaff 0%,
+    #f8f6ff 55%,
+    #ffffff 100%
+  ) !important;
+
+  box-shadow: 0 5px 18px rgba(120,102,232,.12) !important;
+  text-align: left !important;
+  cursor: pointer !important;
+
+  animation: shutdownNoticePulse 3s ease-in-out infinite;
+}
+
+.shutdown-notice-banner::before {
+  content: "⚠";
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+  background: #7866e8;
+  color: white;
+  font-size: 18px;
+}
+
+.shutdown-notice-badge {
+  display: none !important;
+}
+
+.shutdown-notice-title {
+  flex: 1;
+  color: #30245f !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -.3px;
+}
+
+.shutdown-notice-title::after {
+  content: "서비스 종료 관련 중요 공지";
+  display: block;
+  margin-top: 5px;
+
+  color: #8170b8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.shutdown-notice-arrow {
+  color: #7866e8 !important;
+  font-size: 25px !important;
+  font-weight: 800;
+}
+
+.shutdown-notice-banner:active {
+  transform: scale(.98);
+}
+
+@keyframes shutdownNoticePulse {
+  0%, 100% {
+    box-shadow: 0 5px 18px rgba(120,102,232,.10);
+  }
+  50% {
+    box-shadow: 0 5px 22px rgba(120,102,232,.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shutdown-notice-banner {
+    animation: none !important;
+  }
+}

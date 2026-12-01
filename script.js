@@ -165,7 +165,7 @@ const products = [
   category: "마법고",
   icon: "✨",
   image: "교장시험.png",
-  price: 25000,
+  price: 20000,
   description: "마법고 교장시험 대리 입니다 원트 클리어 보장합니다.",
   options: [
     {
@@ -246,75 +246,6 @@ const products = [
       price: 2000
     },
     
-  ]
-},
-{
-  id: 8,
-  name: "현재 임시 중단한 서비스 입니다.",
-  category: "마법고",
-  icon: "✨",
-  image: "마법고 룬 100만.png",
-  price: 3000,
-  description: "마법고 룬작 대리입니다. 사전에 필요한 준비물은 없습니다.",
-  options: [
-    {
-      id: "fast",
-      name: "빠른 마감",
-      description: "우선 작업 진행 옵션",
-      price: 500
-    },
-    {
-      id: "priority",
-      name: "우선 예약",
-      description: "예약 순서 우선 배정",
-      price: 1000
-    }
-  ]
-},
-{
-  id: 9,
-  name: "현재 임시 중단한 서비스 입니다.",
-  category: "마법고",
-  icon: "✨",
-  image: "룬작500만.png",
-  price: 15000,
-  description: "마법고 룬작 대리입니다. 사전에 필요한 준비물은 없습니다.",
-  options: [
-    {
-      id: "fast",
-      name: "빠른 마감",
-      description: "우선 작업 진행 옵션",
-      price: 500
-    },
-    {
-      id: "priority",
-      name: "우선 예약",
-      description: "예약 순서 우선 배정",
-      price: 1000
-    }
-  ]
-},
-{
-  id: 10,
-  name: "현재 임시 중단한 서비스 입니다.",
-  category: "마법고",
-  icon: "✨",
-  image: "룬작천만.png",
-  price: 30000,
-  description: "마법고 룬작 대리입니다. 사전에 필요한 준비물은 없습니다.",
-  options: [
-    {
-      id: "fast",
-      name: "빠른 마감",
-      description: "우선 작업 진행 옵션",
-      price: 500
-    },
-    {
-      id: "priority",
-      name: "우선 예약",
-      description: "예약 순서 우선 배정",
-      price: 1000
-    }
   ]
 },
 {
@@ -561,9 +492,12 @@ function syncBodyScroll() {
   const cartOpen = $("#cartOverlay").classList.contains("show");
   const detailOpen = $("#detailOverlay").classList.contains("show");
   const termsOpen = $("#termsOverlay").classList.contains("show");
+  const noticeOpen = $("#shutdownNoticeOverlay").classList.contains("show");
 
   document.body.style.overflow =
-    cartOpen || detailOpen || termsOpen ? "hidden" : "";
+    cartOpen || detailOpen || termsOpen || noticeOpen
+      ? "hidden"
+      : "";
 }
 
 /* =========================================
@@ -1472,7 +1406,47 @@ activitySlider.addEventListener("touchend", event => {
     showActivitySlide(activityIndex - 1);
   }
 }, { passive: true });
+/* =========================================
+   SHUTDOWN NOTICE
+========================================= */
 
+const shutdownNoticeOverlay = $("#shutdownNoticeOverlay");
+
+// 공지 열기
+$("#shutdownNoticeOpen").addEventListener("click", () => {
+  shutdownNoticeOverlay.classList.add("show");
+  syncBodyScroll();
+});
+
+// 공지 닫기
+function closeShutdownNotice() {
+  shutdownNoticeOverlay.classList.remove("show");
+  syncBodyScroll();
+}
+
+$("#shutdownNoticeClose").addEventListener(
+  "click",
+  closeShutdownNotice
+);
+
+$("#shutdownNoticeConfirm").addEventListener(
+  "click",
+  closeShutdownNotice
+);
+
+// 팝업 바깥 클릭
+shutdownNoticeOverlay.addEventListener("click", event => {
+  if (event.target === shutdownNoticeOverlay) {
+    closeShutdownNotice();
+  }
+});
+
+// ESC 키
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeShutdownNotice();
+  }
+});
 /* =========================================
    INITIALIZATION
 ========================================= */
