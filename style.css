@@ -2278,3 +2278,172 @@ button:focus-visible, input:focus-visible {
     animation: none !important;
   }
 }
+
+/* =========================================
+   JAEYUN SHOP NOTICE - MOBILE FIX
+========================================= */
+
+/* 공지 배너 */
+.shutdown-notice-banner {
+  display: flex !important;
+  width: calc(100% - 40px) !important;
+  max-width: 480px !important;
+  min-height: 68px !important;
+  margin: 13px auto !important;
+  padding: 12px 15px !important;
+  box-sizing: border-box !important;
+
+  align-items: center !important;
+  gap: 11px !important;
+
+  border: 1px solid #d9d0ff !important;
+  border-radius: 15px !important;
+  background: linear-gradient(110deg, #eeeaff, #fff) !important;
+}
+
+/* 팝업 배경 */
+.shutdown-notice-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 20000 !important;
+
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  padding: 18px !important;
+  box-sizing: border-box !important;
+
+  background: rgba(10, 10, 18, .75) !important;
+  backdrop-filter: blur(9px) !important;
+  -webkit-backdrop-filter: blur(9px) !important;
+}
+
+/* 열렸을 때만 표시 */
+.shutdown-notice-overlay.show {
+  display: flex !important;
+}
+
+/* 공지 창 */
+.shutdown-notice-modal {
+  position: relative !important;
+
+  width: 100% !important;
+  max-width: 390px !important;
+  max-height: 82vh !important;
+  overflow-y: auto !important;
+
+  margin: auto !important;
+  padding: 24px 20px !important;
+  box-sizing: border-box !important;
+
+  border-radius: 22px !important;
+  background: #fff !important;
+  color: #191920 !important;
+
+  text-align: center !important;
+  transform: translateY(0) !important;
+  animation: noticeMobileIn .25s ease;
+}
+
+@keyframes noticeMobileIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97) !important;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) !important;
+  }
+}
+
+.shutdown-notice-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.shutdown-notice-icon {
+  width: 52px !important;
+  height: 52px !important;
+  display: grid !important;
+  place-items: center !important;
+  margin: 20px auto 14px !important;
+  border-radius: 15px !important;
+  background: #f0efff !important;
+  font-size: 25px !important;
+}
+
+.shutdown-notice-modal h2 {
+  margin: 0 !important;
+  color: #191920 !important;
+  font-size: 21px !important;
+  line-height: 1.4 !important;
+  font-weight: 900 !important;
+  text-align: center !important;
+}
+
+.shutdown-notice-date {
+  margin-top: 8px !important;
+  color: #7866e8 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+}
+
+.shutdown-notice-content {
+  width: 100% !important;
+  margin-top: 20px !important;
+  padding: 17px !important;
+  box-sizing: border-box !important;
+
+  border: 1px solid #ededf2 !important;
+  border-radius: 13px !important;
+  background: #fafafd !important;
+
+  color: #555 !important;
+  font-size: 13px !important;
+  line-height: 1.9 !important;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+.shutdown-notice-content p {
+  margin: 0 0 12px !important;
+  font-size: 13px !important;
+  line-height: 1.9 !important;
+}
+
+.shutdown-notice-content p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.shutdown-notice-confirm {
+  width: 100% !important;
+  min-height: 48px !important;
+  margin-top: 17px !important;
+  border-radius: 11px !important;
+  background: #7866e8 !important;
+  color: white !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+  .shutdown-notice-modal {
+    max-width: 100% !important;
+    padding: 22px 18px !important;
+  }
+
+  .shutdown-notice-content {
+    font-size: 12px !important;
+  }
+
+  .shutdown-notice-content p {
+    font-size: 12px !important;
+  }
+}
