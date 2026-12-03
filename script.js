@@ -165,7 +165,7 @@ const products = [
   category: "마법고",
   icon: "✨",
   image: "교장시험.png",
-  price: 20000,
+  price: 15000,
   description: "마법고 교장시험 대리 입니다 원트 클리어 보장합니다.",
   options: [
     {
