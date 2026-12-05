@@ -69,11 +69,11 @@ const products = [
   },
   {
     id: 3,
-    name: "미네랄 서비스",
+    name: "100만 미네랄 대리",
     category: "미네랄",
     icon: "💎",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=85",
-    price: null,
+    image: "100만.png",
+    price: 8500,
     description: "미네랄 거래 서비스입니다. 희망 수량과 진행 방법을 문의해 주세요.",
     options: [
       {
@@ -92,24 +92,24 @@ const products = [
   },
   {
     id: 4,
-    name: "클랜 미네랄 작업",
+    name: "클랜 미네랄 100만",
     category: "클랜 미네랄",
     icon: "◆",
-    image: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=900&q=85",
-    price: null,
+    image: "500만클미.png",
+    price: 3000,
     description: "클랜 미네랄 작업 서비스입니다. 작업 조건은 상담을 통해 안내합니다.",
     options: [
       {
         id: "fast",
         name: "빠른 마감",
         description: "우선 작업 진행 옵션",
-        price: 500
+        price: 0
       },
       {
         id: "priority",
         name: "우선 예약",
         description: "예약 순서 우선 배정",
-        price: 1000
+        price: 0
       }
     ]
   },
@@ -455,6 +455,53 @@ const products = [
     }
   ]
 },
+  {
+    id: 22,
+    name: "500만 미네랄 대리",
+    category: "미네랄",
+    icon: "💎",
+    image: "500만.png",
+    price: 40000,
+    description: "미네랄 거래 서비스입니다. 희망 수량과 진행 방법을 문의해 주세요.",
+    options: [
+      {
+        id: "fast",
+        name: "빠른 마감",
+        description: "우선 작업 진행 옵션",
+        price: 500
+      },
+      {
+        id: "priority",
+        name: "우선 예약",
+        description: "예약 순서 우선 배정",
+        price: 1000
+      }
+    ]
+  },
+    {
+    id: 21,
+    name: "1000만 미네랄 대리",
+    category: "미네랄",
+    icon: "💎",
+    image: "1000만.png",
+    price: 82500,
+    description: "미네랄 거래 서비스입니다. 희망 수량과 진행 방법을 문의해 주세요.",
+    options: [
+      {
+        id: "fast",
+        name: "빠른 마감",
+        description: "우선 작업 진행 옵션",
+        price: 500
+      },
+      {
+        id: "priority",
+        name: "우선 예약",
+        description: "예약 순서 우선 배정",
+        price: 1000
+      }
+    ]
+  },
+  
 ];
 
 
